@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Tiro+Devanagari+Marathi&family=Tiro+Devanagari+Hindi&display=swap">
 <link rel="stylesheet" href="/static/styles.css?v=1795944582">
 <link rel="stylesheet" href="/static/agentpanel.css?v=1">
-<link rel="stylesheet" href="/static/traces.css?v=1">
+<link rel="stylesheet" href="/static/traces.css?v=mon4">
 <link rel="stylesheet" href="/static/refresh.css?v=1795944582">
 <link rel="stylesheet" href="/static/theme.css?v=1">
 <style>
@@ -61,7 +61,7 @@
 <script>
 (()=>{const [con,mon]=document.querySelectorAll('.ab:not(.home)');const set=()=>{const t=location.hash.startsWith('#traces');con.classList.toggle('on',!t);mon.classList.toggle('on',t);con.querySelector('small').textContent=t?'cases, queues, approvals':'you are here';mon.querySelector('small').textContent=t?'you are here':'traces, handoffs, cost'};addEventListener('hashchange',set);set();})();
 </script>
-<script src="/static/traces.js?v=1"></script>
+<script src="/static/traces.js?v=mon4"></script>
 <script src="/static/dashboard.js?v=1795944582"></script>
 <script src="/static/saathi.js?v=1795944582"></script>
 <script src="/static/monitor.js?v=1795944582">(()=>{const p=document.getElementById('phpop');let seen=false;try{seen=sessionStorage.getItem('phul')==='1'}catch(e){}

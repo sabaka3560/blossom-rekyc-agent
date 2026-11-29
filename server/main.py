@@ -453,15 +453,30 @@ def report_send(request: Request):
 
 
 @app.get("/api/traces")
-def traces(request: Request, limit: int = 40):
-    """Agent runs as traces (like an agent SDK trace list): who ran, how long, how many checks, cost."""
+def traces(request: Request, limit: int = 200):
+    """Agent runs as traces: who ran, how long, checks, cost, gate score, route taken, final status and any error."""
     auth.require(request, "ops_admin", "analyst", "supervisor")
     from .workflow import _cost
     out = []
-    for r in D.q("""SELECT r.id, r.case_id, r.started, r.ended, r.state, r.tokens_in, r.tokens_out, r.tool_calls, m.owner_name FROM runs r
+    for r in D.q("""SELECT r.id, r.case_id, r.started, r.ended, r.state, r.tokens_in, r.tokens_out, r.tool_calls, m.owner_name, m.shop_name, c.status case_status FROM runs r
                     LEFT JOIN cases c ON c.id=r.case_id LEFT JOIN merchants m ON m.id=c.merchant_id ORDER BY r.started DESC LIMIT ?""", (int(limit),)):
-        agents = [x["actor"] for x in D.q("SELECT DISTINCT actor FROM events WHERE run_id=? AND kind='span'", (r["id"],))]
-        out.append({**r, "secs": round((r["ended"] or time.time()) - r["started"], 1), "cost_inr": _cost(r["tokens_in"] or 0, r["tokens_out"] or 0), "agents": agents})
+        ev = D.q("SELECT actor, kind, payload FROM events WHERE run_id=? AND kind IN ('span','gate','status','error','blocked','escalated')", (r["id"],))
+        agents, gate, route, err, last, spans = [], None, None, None, None, {}
+        for e in ev:
+            p = _j(e["payload"], {})
+            if e["kind"] == "span":
+                if e["actor"] not in agents:
+                    agents.append(e["actor"])
+                spans[e["actor"]] = {"secs": p.get("secs"), "cost_inr": p.get("cost_inr"), "tool_calls": p.get("tool_calls")}
+                route = route or p.get("route")
+            elif e["kind"] == "gate":
+                gate = {"score": p.get("evidence_score"), "diagnosis": p.get("diagnosis"), "proceed": p.get("proceed")}
+            elif e["kind"] == "error":
+                err = p.get("error")
+            elif e["kind"] == "status":
+                last = p.get("to")
+        out.append({**r, "secs": round((r["ended"] or time.time()) - r["started"], 1), "cost_inr": _cost(r["tokens_in"] or 0, r["tokens_out"] or 0),
+                    "agents": agents, "spans": spans, "gate": gate, "route": route, "error": err, "final_status": last or r.get("case_status")})
     return out
 
 
@@ -483,13 +498,17 @@ def trace(run_id: str, request: Request):
             start = max(t0, e["ts"] - (p.get("secs") or 0))
             spans.append({"agent": e["actor"], "name": p.get("name"), "start": round(start - t0, 2), "end": round(e["ts"] - t0, 2), "tokens_in": p.get("tokens_in"),
                           "tokens_out": p.get("tokens_out"), "cost_inr": p.get("cost_inr"), "tool_calls": p.get("tool_calls"), "route": p.get("route"), "template": p.get("template")})
-    tools = [{"tool": e["payload"].get("tool"), "at": round(e["ts"] - t0, 2), "error": "error" in (e["payload"].get("result") or {}),
-              "summary": str(e["payload"].get("result"))[:160]} for e in ev if e["kind"] == "tool"]
+    def _res(x):
+        t = json.dumps(x, ensure_ascii=False, indent=1)
+        return t if len(t) < 6000 else t[:6000] + " … (trimmed)"
+    tools = [{"tool": e["payload"].get("tool"), "actor": e["actor"], "at": round(e["ts"] - t0, 2), "error": isinstance(e["payload"].get("result"), dict) and "error" in e["payload"]["result"],
+              "summary": str(e["payload"].get("result"))[:160], "result": _res(e["payload"].get("result")), "source": (e["payload"].get("result") or {}).get("source") if isinstance(e["payload"].get("result"), dict) else None} for e in ev if e["kind"] == "tool"]
     marks = [{"kind": e["kind"], "actor": e["actor"], "at": round(e["ts"] - t0, 2), "payload": e["payload"]} for e in ev
              if e["kind"] in ("gate", "status", "message", "dossier", "blocked", "escalated", "error", "done", "mission", "deferred", "retry")]
     handoffs = [{"from": a["agent"], "to": b["agent"], "at": b["start"]} for a, b in zip(spans, spans[1:]) if a["agent"] != b["agent"]]
     o = D.one("SELECT m.owner_name FROM cases c JOIN merchants m ON m.id=c.merchant_id WHERE c.id=?", (run["case_id"],)) or {}
-    return {"run": {**run, "owner_name": o.get("owner_name"), "secs": round((run["ended"] or time.time()) - t0, 1)}, "spans": spans, "tools": tools, "marks": marks, "handoffs": handoffs}
+    events = [{"at": round(e["ts"] - t0, 2), "actor": e["actor"], "kind": e["kind"], "text": json.dumps(e["payload"], ensure_ascii=False)[:600]} for e in ev]
+    return {"run": {**run, "owner_name": o.get("owner_name"), "secs": round((run["ended"] or time.time()) - t0, 1)}, "spans": spans, "tools": tools, "marks": marks, "handoffs": handoffs, "events": events}
 
 
 @app.get("/api/data")
