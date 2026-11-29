@@ -90,3 +90,12 @@ svg{flex:none}
 .icons .tile:active .ic{transform:scale(.94)}.ic{transition:transform .15s}
 @keyframes softfloat{50%{transform:translateY(-3px)}}.seal{animation:softfloat 4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.seal{animation:none}}
+
+.icons .tile.hl{position:relative}
+.icons .tile.hl .ic.av{box-shadow:0 0 0 0 rgba(226,69,127,.5);animation:ring 1.8s ease-out infinite;border-radius:50%}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(226,69,127,.55)}100%{box-shadow:0 0 0 16px rgba(226,69,127,0)}}
+.coach{position:absolute;bottom:calc(100% + 8px);right:-6px;white-space:nowrap;background:#e2457f;color:#fff;font:600 12px Inter,system-ui,sans-serif;padding:6px 10px;border-radius:10px;box-shadow:0 8px 18px rgba(226,69,127,.35);animation:cbob 2s ease-in-out infinite;min-height:0!important;max-width:none!important}
+.coach:after{content:"";position:absolute;top:100%;right:30px;border:6px solid transparent;border-top-color:#e2457f;border-bottom:0}
+@keyframes cbob{50%{transform:translateY(-4px)}}
+.phnote{background:#fdebf1;color:#9b2457;border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}
+@media (prefers-reduced-motion:reduce){.coach,.icons .tile.hl .ic.av{animation:none}}

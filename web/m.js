@@ -24,12 +24,14 @@ async function boot() {
   try { ME = await api('/api/me'); } catch { ME = null; }
   if (!ME || ME.role !== 'merchant') return login();
   await refresh(true);
+  const toPhul = () => { if (location.hash === '#phulwanti') { history.replaceState(null, '', location.pathname); screen = 'choose'; render(); } };
+  toPhul(); addEventListener('hashchange', toPhul);
   setInterval(() => refresh(false).catch(() => {}), 4000);
 }
 
 async function login() {
   const us = await api('/api/users?role=merchant');
-  app.innerHTML = `<div class="login"><span class="sim" style="margin:0">SIMULATED MERCHANT APP</span><h1>Sign in to your business app</h1><p>Pick your shop. Demo PIN is 1234.</p>
+  app.innerHTML = `<div class="login"><span class="sim" style="margin:0">SIMULATED MERCHANT APP</span><h1>Sign in to your business app</h1><p>Pick your shop. Demo PIN is 1234.</p>${location.hash === '#phulwanti' ? '<div class="phnote">Pick any shop. Phulwanti opens right after you sign in.</div>' : ''}
     ${us.map(u => `<button class="who" data-u="${u.id}"><span><b>${esc(u.name)}</b><br><small>${esc(u.shop || 'Kulkarni Medicals')}</small></span>${ic('kyc')}</button>`).join('')}
     <input id="pin" type="password" inputmode="numeric" value="1234" aria-label="PIN" style="width:100%;padding:12px;border-radius:12px;border:1px solid #cfd6e4;font:15px Inter;margin-top:6px"></div>`;
   app.querySelectorAll('[data-u]').forEach(b => b.onclick = async () => { try { ME = await api('/api/login', { user: b.dataset.u, pin: $('#pin').value }); seen = null; boot(); } catch (e) { toast(e.message); } });
@@ -107,7 +109,7 @@ function render() {
     <div class="kyc"><span class="logo">KYC</span><div class="t"><b>Business KYC</b><span class="${line[1]}">${esc(line[0])}</span></div><button class="pill" id="openk">${open ? 'Complete' : 'View'}</button></div>
     <div class="sec"><h4>Business tools <span>View all →</span></h4><div class="icons">
       <div class="tile"><div class="ic lite">${ic('box')}</div><span>Soundbox</span></div><div class="tile"><div class="ic lite">${ic('kyc')}</div><span>KYC &amp; profile</span></div><div class="tile"><div class="ic lite">${ic('loan')}</div><span>Business loan</span></div>
-      <button class="tile" id="openS"><div class="ic av">${blossom(54, {spin: true})}</div><span>Talk to Phulwanti</span></button></div></div>`;
+      <button class="tile hl" id="openS"><span class="coach">Talk to Phulwanti here</span><div class="ic av">${blossom(54, {spin: true})}</div><span>Talk to Phulwanti</span></button></div></div>`;
   app.innerHTML = top + body + `<div class="scan">${ic('qr')} Scan QR</div>`;
   wire();
 }
