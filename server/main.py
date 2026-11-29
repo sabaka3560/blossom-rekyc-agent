@@ -610,6 +610,11 @@ app.mount("/static", StaticFiles(directory=WEB), name="static")
 
 
 @app.get("/")
+def landing():
+    return FileResponse(os.path.join(WEB, "landing.html"), headers={"Cache-Control": "no-store"})
+
+
+@app.get("/console")
 def index():
     return FileResponse(os.path.join(WEB, "index.html"), headers={"Cache-Control": "no-store"})
 

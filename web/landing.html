@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Blossom · re-KYC agent suite</title>
+<link rel="icon" href="/static/blossom/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#00296b;--navy2:#001a45;--cyan:#00b9f1;--pink:#e2457f;--peach:#fff3ea;--bg:#f6f8fb;--fg:#0f1830;--dim:#5a6478;--line:#e3e8f0;--ok:#0f8a4a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Figtree,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+nav{position:sticky;top:0;z-index:5;background:rgba(246,248,251,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
+nav img{width:36px;height:36px}
+nav b{font:800 21px "Bricolage Grotesque",sans-serif;color:var(--navy)}
+nav .sp{flex:1}
+nav a.l{font-weight:600;font-size:14px;text-decoration:none;color:var(--dim)}
+nav a.l:hover{color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--navy);color:#fff;box-shadow:0 8px 22px rgba(0,41,107,.25)}
+.btn.s{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.sm{padding:8px 16px;font-size:14px}
+.hero{background:linear-gradient(160deg,var(--peach),#fde8ef 55%,#e8f6fd);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding-block:56px 64px}
+.tag{display:inline-block;font:600 12px Figtree;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);background:#fff;border-radius:999px;padding:6px 12px;margin-bottom:16px}
+.hero h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;color:var(--navy2)}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero p.lede{font-size:19px;color:#3d4660;max-width:34em;margin:18px 0 26px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero figure{margin:0;position:relative}
+.hero figure img{width:100%;border-radius:26px;box-shadow:0 30px 60px rgba(0,26,69,.18);display:block}
+.float{position:absolute;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 14px 30px rgba(0,26,69,.16);font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center;animation:bob 4s ease-in-out infinite}
+.float i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px}
+.f1{left:-18px;bottom:22%}.f2{right:-12px;top:12%;animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+section{padding-block:72px}
+.k{font:600 12px Figtree;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:8px}
+h2{font-size:clamp(28px,3.4vw,40px);color:var(--navy2);margin-bottom:12px}
+.sub{color:var(--dim);max-width:44em;margin:0 0 32px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-36px;position:relative}
+.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 10px 30px rgba(0,26,69,.06)}
+.stat b{display:block;font:800 34px "Bricolage Grotesque";color:var(--navy)}
+.stat span{font-size:14px;color:var(--dim)}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.role{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s;text-decoration:none}
+.role:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,26,69,.1)}
+.role .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px}
+.role h3{font-size:21px}
+.role p{margin:0;color:var(--dim);font-size:15px;flex:1}
+.role .go{font-weight:700;color:var(--navy)}
+.role small{color:var(--dim);font-size:13px}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.route{border-radius:22px;padding:26px;color:#fff;position:relative;overflow:hidden}
+.route:nth-child(1){background:linear-gradient(150deg,#0f8a4a,#0b6b3a)}
+.route:nth-child(2){background:linear-gradient(150deg,#0077c8,var(--navy))}
+.route:nth-child(3){background:linear-gradient(150deg,#e2457f,#b02a5e)}
+.route .n{font:800 46px "Bricolage Grotesque";opacity:.25;position:absolute;right:20px;top:8px}
+.route h3{font-size:22px;margin-bottom:6px}
+.route p{margin:0;opacity:.92;font-size:15px}
+.route .eg{margin-top:14px;font-size:13px;background:rgba(255,255,255,.16);border-radius:10px;padding:8px 10px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.fc b{display:block;font:700 17px "Bricolage Grotesque";margin:10px 0 4px;color:var(--navy2)}
+.fc p{margin:0;font-size:14.5px;color:var(--dim)}
+.fc .e{font-size:22px}
+.agents{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.agents span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.agents span i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.dark{background:var(--navy2);color:#fff}
+.dark h2{color:#fff}.dark .sub{color:#b9c4dc}
+.vid{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}
+video{width:100%;border-radius:20px;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.dark ul{padding-left:20px;color:#d7def0}.dark li{margin:8px 0}
+.phul{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px}
+.phul img{width:150px;animation:bob 4s ease-in-out infinite}
+.bubble{background:#f1f5fb;border-radius:16px 16px 16px 4px;padding:12px 16px;margin:8px 0;max-width:30em;font-size:15px}
+.bubble.me{background:var(--navy);color:#fff;border-radius:16px 16px 4px 16px;margin-left:auto}
+.dia{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px;margin-top:22px;overflow-x:auto}
+.dia svg{display:block;width:100%;min-width:760px;height:auto;font-family:Figtree,sans-serif}
+.col{font:700 12px Figtree;letter-spacing:.1em;fill:#8a97b0}
+.an{font:700 15px "Bricolage Grotesque";fill:var(--navy2);text-anchor:middle}
+.aj{font:500 12px Figtree;fill:var(--dim);text-anchor:middle}
+.bl{font:700 14px Figtree;fill:var(--navy2);text-anchor:middle}.bs{font:500 11.5px Figtree;fill:var(--dim);text-anchor:middle}
+.src{fill:#f1f5fb;stroke:#d3dbe8}.gate{fill:#fff4d6;stroke:#e8c45c}.ppl{fill:#e8f6fd;stroke:#9fd8f2}.ppl2{fill:#e4f6ec;stroke:#8fd3ad}
+.ln{fill:none;stroke:#8a97b0;stroke-width:1.8;stroke-dasharray:6 6;animation:flow 1.2s linear infinite}
+.ln.warn{stroke:#e2457f}
+.ll{font:600 11.5px Figtree;fill:#6b7690;text-anchor:middle}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.fl{animation:bob 3.5s ease-in-out infinite;transform-box:fill-box}
+#iv .fl{animation-delay:-.6s}#pl .fl{animation-delay:-1.2s}#li .fl{animation-delay:-1.8s}#mi .fl{animation-delay:-2.4s}#do .fl{animation-delay:-3s}
+.ag:hover .fl{filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
+.cap{color:var(--dim);font-size:14px;margin:12px 4px 0}
+@media (prefers-reduced-motion:reduce){.ln,.fl{animation:none}}
+.mascot{display:flex;flex-direction:column;align-items:center;padding-top:10px}
+.mbody{position:relative;width:min(400px,78vw);aspect-ratio:1;animation:wave 2.6s ease-in-out infinite;transform-origin:50% 85%;cursor:pointer}
+.face{width:100%;height:100%;background:url(/static/blossom/expressions.png) 0 0/300% 100% no-repeat;filter:drop-shadow(0 24px 30px rgba(226,69,127,.25))}
+.lead{display:flex;flex-direction:column;align-items:center;margin:26px 0 -6px}.lead .face{width:120px;height:120px;animation:bob 3s ease-in-out infinite}.lead b{font:800 20px 'Bricolage Grotesque';color:var(--navy2);margin-top:4px}.lead span{font-size:14px;color:var(--dim)}.lead .stem{width:2px;height:26px;background:repeating-linear-gradient(#8a97b0 0 6px,transparent 6px 12px);margin-top:8px}
+.ag.busy .fl{animation:spin .9s ease-in-out}.ag.busy .aj{fill:var(--pink)}@keyframes spin{50%{transform:scale(1.18) rotate(20deg)}}
+.blush{position:absolute;top:56.5%;width:13%;height:6.5%;border-radius:50%;background:radial-gradient(#ff6f9a,rgba(255,111,154,0) 70%);opacity:.35;animation:blush 2.6s ease-in-out infinite}
+.blush.l{left:31.5%}.blush.r{left:55%}
+.mbody:hover .blush{opacity:.95;animation:none}
+.mbody:hover{animation-duration:.9s}
+.shadow{width:46%;height:18px;margin-top:-26px;border-radius:50%;background:radial-gradient(rgba(0,26,69,.18),transparent 70%);animation:shad 2.6s ease-in-out infinite}
+.say{position:relative;background:#fff;border-radius:22px;padding:14px 20px;font:600 18px Figtree;color:var(--navy2);box-shadow:0 14px 30px rgba(0,26,69,.12);text-align:center;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both .3s;margin-bottom:6px}
+.say span{font-weight:500;font-size:15px;color:var(--dim)}
+.say:after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes wave{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-7deg) translateY(-6px)}40%{transform:rotate(6deg) translateY(-10px)}60%{transform:rotate(-4deg) translateY(-6px)}80%{transform:rotate(2deg)}}
+@keyframes blush{0%,100%{opacity:.3}45%{opacity:.9}}
+@keyframes shad{40%{transform:scaleX(.85);opacity:.7}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.mascot .f1{left:0;bottom:24%}.mascot .f2{right:0;top:38%}
+@media (prefers-reduced-motion:reduce){.mbody,.blush,.shadow,.say{animation:none}}
+footer{padding-block:36px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.sim{display:inline-block;background:#fff6d6;color:#7a5a00;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.float,.phul img{animation:none}}
+@media (max-width:900px){.hero .wrap,.vid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.roles,.routes,.feat{grid-template-columns:1fr}.phul{grid-template-columns:1fr;text-align:center}.phul img{margin:auto}nav a.l{display:none}.f1{left:6px}.f2{right:6px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><img src="/static/blossom/avatar.png" alt=""><b>Blossom</b><span class="sp"></span>
+<a class="l" href="#how">How it works</a><a class="l" href="#try">Try it</a><a class="l" href="#demo">Demo</a>
+<a class="btn p sm" href="/console">Open console</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="reveal">
+    <span class="tag">Paytm Build for India · Track 3</span>
+    <h1>Diagnose before you <em>dispatch.</em></h1>
+    <p class="lede">Blossom is a team of six AI agents that works out why a merchant's KYC file is stuck before anyone rides out. Some files close from records, some need one tap in the merchant's app, the rest get one verified visit. A Paytm employee makes every decision.</p>
+    <div class="cta"><a class="btn p" href="#try">Try the live demo →</a><a class="btn s" href="#demo">▶ Watch 2-min video</a></div>
+  </div>
+  <figure class="reveal mascot" aria-label="Blossom, a pink flower mascot, waving hi">
+    <div class="say">Hi! I'm <b>Blossom</b> 🌸<br><span>I find out why your KYC is stuck.</span></div>
+    <div class="mbody"><div class="face"></div><i class="blush l"></i><i class="blush r"></i></div>
+    <div class="shadow"></div>
+    <div class="float f1"><i style="background:var(--ok)">✓</i>Marriage certificate · 6/6 checks</div>
+    <div class="float f2"><i style="background:var(--navy)">₹</i>Settlements restarted</div>
+  </figure>
+</div></header>
+
+<div class="wrap"><div class="stats reveal">
+  <div class="stat"><b>0</b><span>wrong files moved on, 44 synthetic cases</span></div>
+  <div class="stat"><b>24/24</b><span>red-team attacks stopped</span></div>
+  <div class="stat"><b>0.95 → 0.40</b><span>sold-shop evidence without Paytm's own data</span></div>
+  <div class="stat"><b>₹3</b><span>hard cap per case, enforced in code</span></div>
+</div></div>
+
+<section id="try"><div class="wrap">
+  <div class="k">Try it live</div><h2>Three apps, one stuck file</h2>
+  <p class="sub">Every screen is live on AWS Mumbai with real agents on Amazon Bedrock. Merchants and sources are synthetic and labelled <span class="sim">simulated</span>. Demo PIN: <b>1234</b>.</p>
+  <div class="roles">
+    <a class="role reveal" href="/console"><span class="ic" style="background:#e6f0ff">🧭</span><h3>Ops console</h3><p>Run the agents on a stuck case, watch the case trace fill, approve as Meera, see agent traces, queues and budgets.</p><small>Sign in as Neha (ops admin) or Meera (approver)</small><span class="go">Open console →</span></a>
+    <a class="role reveal" href="/m"><span class="ic" style="background:#fde8ef">🏪</span><h3>Merchant app</h3><p>The shop owner's view: one clear request in their language, share a document from DigiLocker, get a receipt, talk to Phulwanti.</p><small>Best on your phone</small><span class="go">Open merchant app →</span></a>
+    <a class="role reveal" href="/f"><span class="ic" style="background:#e4f6ec">🛵</span><h3>Field app</h3><p>Ravi's view: only owner-booked visits, a one-trip brief, check-in the owner confirms in their own app, OTP that never touches his phone.</p><small>Sign in as Ravi</small><span class="go">Open field app →</span></a>
+  </div>
+</div></section>
+
+<section id="how" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap">
+  <div class="k">How it works</div><h2>Agents propose. Code decides. People sign.</h2>
+  <p class="sub">Each agent has one job and only read-only tools. Deterministic code scores the evidence against a 0.90 gate and picks only allowed routes. Agents never change a case status.</p>
+  <div class="lead reveal"><div class="face" role="img" aria-label="Blossom"></div><b>Blossom runs the team</b><span>six flower agents work under her, each with one job</span><div class="stem"></div></div>
+<div class="dia reveal"><svg viewBox="0 0 1100 560" role="img" aria-label="Commander passes each case to the Investigator, which reads six simulated sources. Code scores the evidence at a 0.90 gate; the Planner picks an allowed route; Liaison messages the merchant app, Mission briefs the field executive, and Dossier writes for the approver, who decides.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a97b0"/></marker></defs>
+<text x="20" y="28" class="col">AGENTS (read, propose)</text><text x="560" y="28" class="col" text-anchor="middle">CODE (decides what is allowed)</text><text x="1080" y="28" class="col" text-anchor="end">PEOPLE (act and decide)</text>
+<path d="M135 120 L245 120" class="ln" marker-end="url(#ar)"/><text x="190" y="110" class="ll">each case</text>
+<path d="M330 150 C330 210 330 230 330 262" class="ln" marker-end="url(#ar)"/><text x="345" y="215" class="ll">reads</text>
+<g transform="translate(330,300)"><rect x="-150.0" y="-22" width="300" height="44" rx="12" class="src"/><text y="-2" class="bl">PAN · CKYCR · GST · Bank</text><text y="13" class="bs">Payments · DigiLocker (simulated)</text></g>
+<path d="M395 120 L490 120" class="ln" marker-end="url(#ar)"/><text x="442" y="110" class="ll">diagnosis</text>
+<g transform="translate(560,120)"><rect x="-75.0" y="-22" width="150" height="44" rx="12" class="gate"/><text y="-2" class="bl">Evidence gate</text><text y="13" class="bs">score ≥ 0.90</text></g>
+<path d="M560 145 L560 210" class="ln" marker-end="url(#ar)"/><text x="585" y="182" class="ll">passes</text>
+<g class="ag" id="pl" transform="translate(560,240)"><g class="fl"><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#a78bfa" transform="rotate(0)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#a78bfa" transform="rotate(72)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#a78bfa" transform="rotate(144)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#a78bfa" transform="rotate(216)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#a78bfa" transform="rotate(288)"/><circle r="11" fill="#ffe9dc"/><circle cx="-4" cy="-1" r="1.6" fill="#3a2430"/><circle cx="4" cy="-1" r="1.6" fill="#3a2430"/><path d="M-3.5 3.5 Q0 6.5 3.5 3.5" stroke="#3a2430" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><text y="44" class="an">Planner</text><text y="60" class="aj">cheapest allowed route</text></g>
+<path d="M530 268 C470 330 420 380 300 430" class="ln" marker-end="url(#ar)"/><text x="400" y="365" class="ll">in-app ask</text>
+<path d="M560 305 L560 410" class="ln" marker-end="url(#ar)"/><text x="580" y="365" class="ll">visit</text>
+<path d="M590 268 C650 330 700 380 820 430" class="ln" marker-end="url(#ar)"/><text x="735" y="365" class="ll">records close</text>
+<g class="ag" id="li" transform="translate(260,455)"><g class="fl"><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#2dd4bf" transform="rotate(0)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#2dd4bf" transform="rotate(72)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#2dd4bf" transform="rotate(144)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#2dd4bf" transform="rotate(216)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#2dd4bf" transform="rotate(288)"/><circle r="11" fill="#ffe9dc"/><circle cx="-4" cy="-1" r="1.6" fill="#3a2430"/><circle cx="4" cy="-1" r="1.6" fill="#3a2430"/><path d="M-3.5 3.5 Q0 6.5 3.5 3.5" stroke="#3a2430" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><text y="44" class="an">Liaison</text><text y="60" class="aj">one approved message</text></g>
+<g class="ag" id="mi" transform="translate(560,455)"><g class="fl"><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#f5b700" transform="rotate(0)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#f5b700" transform="rotate(72)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#f5b700" transform="rotate(144)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#f5b700" transform="rotate(216)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#f5b700" transform="rotate(288)"/><circle r="11" fill="#ffe9dc"/><circle cx="-4" cy="-1" r="1.6" fill="#3a2430"/><circle cx="4" cy="-1" r="1.6" fill="#3a2430"/><path d="M-3.5 3.5 Q0 6.5 3.5 3.5" stroke="#3a2430" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><text y="44" class="an">Mission</text><text y="60" class="aj">one-trip visit brief</text></g>
+<g class="ag" id="do" transform="translate(860,455)"><g class="fl"><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#9aa3b5" transform="rotate(0)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#9aa3b5" transform="rotate(72)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#9aa3b5" transform="rotate(144)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#9aa3b5" transform="rotate(216)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#9aa3b5" transform="rotate(288)"/><circle r="11" fill="#ffe9dc"/><circle cx="-4" cy="-1" r="1.6" fill="#3a2430"/><circle cx="4" cy="-1" r="1.6" fill="#3a2430"/><path d="M-3.5 3.5 Q0 6.5 3.5 3.5" stroke="#3a2430" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><text y="44" class="an">Dossier</text><text y="60" class="aj">evidence for approver</text></g>
+<path d="M285 440 C420 330 760 150 942 128" class="ln" marker-end="url(#ar)"/><text x="640" y="190" class="ll">message</text>
+<path d="M890 450 L975 360" class="ln" marker-end="url(#ar)"/><text x="945" y="420" class="ll">writes</text>
+<path d="M590 450 C700 470 820 300 975 245" class="ln" marker-end="url(#ar)"/><text x="770" y="330" class="ll">brief</text>
+<path d="M636 132 L742 186" class="ln warn" marker-end="url(#ar)"/><text x="712" y="146" class="ll">fails</text><g transform="translate(800,200)"><rect x="-58" y="-18" width="116" height="36" rx="10" fill="#fdebf1" stroke="#f0a5c0"/><text y="-1" class="bl">Analyst</text><text y="12" class="bs">Arjun checks</text></g>
+<g transform="translate(1020,120)"><rect x="-75.0" y="-22" width="150" height="44" rx="12" class="ppl"/><text y="-2" class="bl">Merchant app</text><text y="13" class="bs">Lakshmi · Phulwanti</text></g>
+<g transform="translate(1020,240)"><rect x="-75.0" y="-22" width="150" height="44" rx="12" class="ppl"/><text y="-2" class="bl">Field app</text><text y="13" class="bs">Ravi checks in</text></g>
+<g transform="translate(1020,350)"><rect x="-75.0" y="-22" width="150" height="44" rx="12" class="ppl2"/><text y="-2" class="bl">Approver</text><text y="13" class="bs">Meera decides</text></g>
+<g class="ag" id="cm" transform="translate(80,120)"><g class="fl"><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#ff6b6b" transform="rotate(0)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#ff6b6b" transform="rotate(72)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#ff6b6b" transform="rotate(144)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#ff6b6b" transform="rotate(216)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#ff6b6b" transform="rotate(288)"/><circle r="11" fill="#ffe9dc"/><circle cx="-4" cy="-1" r="1.6" fill="#3a2430"/><circle cx="4" cy="-1" r="1.6" fill="#3a2430"/><path d="M-3.5 3.5 Q0 6.5 3.5 3.5" stroke="#3a2430" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><text y="44" class="an">Commander</text><text y="60" class="aj">ranks the backlog</text></g>
+<g class="ag" id="iv" transform="translate(330,120)"><g class="fl"><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#4d8dff" transform="rotate(0)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#4d8dff" transform="rotate(72)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#4d8dff" transform="rotate(144)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#4d8dff" transform="rotate(216)"/><ellipse cx="0" cy="-15" rx="10" ry="13" fill="#4d8dff" transform="rotate(288)"/><circle r="11" fill="#ffe9dc"/><circle cx="-4" cy="-1" r="1.6" fill="#3a2430"/><circle cx="4" cy="-1" r="1.6" fill="#3a2430"/><path d="M-3.5 3.5 Q0 6.5 3.5 3.5" stroke="#3a2430" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><text y="44" class="an">Investigator</text><text y="60" class="aj">read-only tools</text></g>
+</svg></div>
+<p class="cap">Every arrow is a handoff you can see in Agent traces. Agents never change a case status: code moves the case, and only Meera approves.</p>
+  <div class="routes" style="margin-top:28px">
+    <div class="route reveal"><span class="n">1</span><h3>Close from records</h3><p>Trade name on the board, legal name on PAN. Sources agree, so no message and no trip.</p><div class="eg">Rajesh Jain · Jain General Store</div></div>
+    <div class="route reveal"><span class="n">2</span><h3>One tap in the app</h3><p>Married name on bank, maiden name on PAN. She shares her marriage certificate; code checks it six ways.</p><div class="eg">Sunita Kulkarni · Kulkarni Medicals</div></div>
+    <div class="route reveal"><span class="n">3</span><h3>One verified visit</h3><p>Never replies but still trading. She books the slot, confirms the visitor in her app, signs with OTP.</p><div class="eg">Sneha Yadav · Yadav Sweets</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="phul reveal"><img src="/static/blossom/avatar.png" alt="Phulwanti">
+    <div><div class="k">Meet Phulwanti</div><h2>Blossom's voice for merchants</h2>
+      <p class="sub" style="margin-bottom:12px">Call or chat in Hindi, Marathi or English. Phulwanti answers from the live case status, never sees documents, says it is an AI, and moves reminders when you say "kal".</p>
+      <div class="bubble me">Mera KYC kab tak complete hoga?</div>
+      <div class="bubble">Aapke documents mil gaye hain. Case ab KYC approver ke paas review ke liye hai. Aapko ab kuch karne ki zaroorat nahi hai.</div>
+    </div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="k">Built in</div><h2>Everything a regulated team needs</h2>
+  <div class="feat">
+    <div class="fc reveal"><span class="e">🛡️</span><b>Sandbox and guardrails</b><p>Read-only tools, hidden-instruction scanner, output guard, quiet hours, two messages a day, two-person kill switch.</p></div>
+    <div class="fc reveal"><span class="e">📄</span><b>Document checks in code</b><p>Seven document types from DigiLocker; forged or mismatched copies go to an analyst and fraud, never to approval.</p></div>
+    <div class="fc reveal"><span class="e">🔍</span><b>Agent traces</b><p>Every run as a waterfall: each agent, tool call, handoff, tokens and rupees.</p></div>
+    <div class="fc reveal"><span class="e">₹</span><b>Budgets enforced</b><p>₹3 per case and ₹75 per day. Over budget, the case goes to a person and the night run stops.</p></div>
+    <div class="fc reveal"><span class="e">📧</span><b>Report after every run</b><p>An Excel of every case plus a spoken ElevenLabs summary, emailed to ops through Amazon SES.</p></div>
+    <div class="fc reveal"><span class="e">🇮🇳</span><b>India-hosted</b><p>Agents and data in AWS Mumbai. Only the optional voice call leaves India, carrying status words only.</p></div>
+  </div>
+</div></section>
+
+<section id="demo" class="dark"><div class="wrap vid">
+  <video controls preload="metadata" poster="/static/blossom/banner.png" src="/static/blossom/demo.mp4"></video>
+  <div><div class="k" style="color:#ff9cc1">Watch</div><h2>The whole flow in two minutes</h2>
+    <ul><li>Lakshmi shares a marriage certificate in her app and asks Phulwanti</li><li>Anjali books a visit; Ravi checks in, she confirms him and signs with OTP</li><li>Meera approves with every claim beside its source</li></ul>
+    <a class="btn s" href="/console" style="margin-top:10px">Now try it yourself →</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>Blossom · re-KYC agent suite · Paytm Build for India 2026 · synthetic data, sources simulated</span>
+<span><a href="https://github.com/sabaka3560/blossom-rekyc-agent">GitHub</a> · <a href="/console">Console</a> · <a href="/m">Merchant</a> · <a href="/f">Field</a></span></div></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const face=document.querySelector('.face'),say=document.querySelector('.say');
+const show=x=>{if(face)face.style.backgroundPosition=x==='speak'?'100% 0':x==='blink'?'50% 0':'0 0'};
+function talk(){show('speak');let n=0;const t=setInterval(()=>{show(n++%2?'speak':'happy');if(n>5){clearInterval(t);show('happy')}},170)}
+setTimeout(talk,500);
+setInterval(()=>{show('blink');setTimeout(()=>show('happy'),180)},4200);
+document.querySelector('.mbody')?.addEventListener('click',()=>{const g=["Hi! I\u2019m ","Namaste! I\u2019m ","Kem cho! I\u2019m "];say.style.animation='none';say.offsetWidth;say.style.animation='';say.firstChild.textContent=g[Math.floor(Math.random()*3)];talk()});
+document.querySelectorAll('.ag').forEach((a,k)=>setInterval(()=>{a.classList.add('busy');setTimeout(()=>a.classList.remove('busy'),900)},2400+k*370));
+</script>
+</body>
+</html>
