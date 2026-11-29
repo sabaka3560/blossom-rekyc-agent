@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="/static/traces.css?v=mon4">
 <link rel="stylesheet" href="/static/refresh.css?v=1795944582">
 <link rel="stylesheet" href="/static/theme.css?v=d3">
+<link rel="stylesheet" href="/static/console-mobile.css?v=3">
 <style>
 .col{min-width:0;display:flex;flex-direction:column}
 .appbar{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px max(20px,2.4vw);background:rgba(246,248,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e3e8f0}
@@ -31,8 +32,8 @@
 </head>
 <body>
 <aside class="side">
-  <div class="brand"><span class="logo" data-blossom="38" data-spin></span><div><b>Blossom</b><span id="meta"></span></div></div>
-  <nav aria-label="Main"></nav>
+  <div class="brand"><span class="logo" data-blossom="38" data-spin></span><div><b>Blossom</b><span id="meta"></span></div><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidenav">Menu</button></div>
+  <nav aria-label="Main" id="sidenav"></nav>
   <div class="who-box" id="whobox"></div>
 </aside>
 <div class="col">
@@ -59,7 +60,8 @@
 <script src="/static/trace.js?v=1795944582"></script>
 <script src="/static/agentpanel.js?v=d3"></script>
 <script>
-(()=>{const [con,mon]=document.querySelectorAll('.ab:not(.home)');const set=()=>{const t=location.hash.startsWith('#traces');con.classList.toggle('on',!t);mon.classList.toggle('on',t);con.querySelector('small').textContent=t?'cases, queues, approvals':'you are here';mon.querySelector('small').textContent=t?'you are here':'traces, handoffs, cost'};addEventListener('hashchange',set);set();})();
+(()=>{const [con,mon]=document.querySelectorAll('.ab:not(.home)');const set=()=>{const t=location.hash.startsWith('#traces');con.classList.toggle('on',!t);mon.classList.toggle('on',t);con.querySelector('small').textContent=t?'cases, queues, approvals':'you are here';mon.querySelector('small').textContent=t?'you are here':'traces, handoffs, cost'};addEventListener('hashchange',set);set();
+const side=document.querySelector('.side'),mb=document.getElementById('menuBtn');mb.onclick=()=>{const o=side.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};addEventListener('hashchange',()=>{side.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu'});})();
 </script>
 <script src="/static/traces.js?v=mon4"></script>
 <script src="/static/dashboard.js?v=d2"></script>
