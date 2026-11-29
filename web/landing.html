@@ -117,6 +117,30 @@ video{width:100%;border-radius:20px;background:#000;box-shadow:0 30px 60px rgba(
 .mascot .f1{left:0;bottom:24%}.mascot .f2{right:0;top:38%}
 @media (prefers-reduced-motion:reduce){.mbody,.blush,.shadow,.say{animation:none}}
 .forp{display:inline-flex;align-items:baseline;gap:5px;margin-left:8px;font:600 12px Figtree,sans-serif;color:#5a6478;background:#fff;border:1px solid #e3e8f0;border-radius:999px;padding:3px 10px}.forp .ptlogo{height:18px;width:auto;align-self:center}.forp .pt{font:800 15px Figtree,sans-serif;letter-spacing:-.02em}.forp .pa{color:#00296b}.forp .tm{color:#00b9f1}
+
+.hero .wrap.hx{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:64px 70px}
+h1.big{font-size:clamp(44px,8vw,104px);line-height:.98;letter-spacing:-.045em;color:var(--navy2);margin:0}
+h1.big em{font-style:italic;font-family:"Bricolage Grotesque";color:var(--pink)}
+.mascot-in{position:relative;display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;margin:0 .05em;cursor:pointer}
+.mascot-in .mbody{position:absolute;inset:-.12em;width:auto;aspect-ratio:auto;display:block;animation:wave 2.6s ease-in-out infinite;transform-origin:50% 85%}
+.mascot-in .face{display:block;width:100%;height:100%}.mascot-in .blush{display:block}
+.say2{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-.25em);white-space:nowrap;font:600 15px Figtree;letter-spacing:0;color:var(--navy2);background:#fff;border-radius:14px;padding:7px 12px;box-shadow:0 10px 24px rgba(0,26,69,.14);animation:pop .6s cubic-bezier(.3,1.6,.5,1) both .4s}
+.say2:after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.lede2{font-size:clamp(17px,2vw,21px);color:#3d4660;max-width:36em;margin:26px auto 26px}
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;width:100%;max-width:1020px;text-align:left}
+.file{position:relative;background:#fffdf8;border:1px solid #eadfcc;border-radius:4px 14px 14px 14px;padding:30px 20px 22px;box-shadow:0 1px 0 #eadfcc,0 14px 30px rgba(80,50,10,.08);background-image:repeating-linear-gradient(#fffdf8 0 27px,#f3ead9 27px 28px);transition:transform .25s}
+.file:hover{transform:translateY(-4px) rotate(0deg)!important}
+.f-a{transform:rotate(-1.6deg)}.f-b{transform:rotate(.8deg) translateY(10px)}.f-c{transform:rotate(-.6deg)}
+.tabk{position:absolute;left:-1px;top:-24px;font:600 11.5px Figtree;letter-spacing:.04em;background:#fffdf8;border:1px solid #eadfcc;border-bottom:0;border-radius:8px 8px 0 0;padding:4px 10px;color:#7a6a50}
+.was{display:block;font:600 15px Figtree;color:#9a3b3b;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(154,59,59,.55)}
+.why{display:block;font-size:14.5px;color:#4a4f5c;margin:8px 0 18px;line-height:1.55}
+.stamp{display:inline-block;font:800 13px "Bricolage Grotesque";letter-spacing:.08em;text-transform:uppercase;border:2.5px solid;border-radius:8px;padding:5px 10px;transform:rotate(-6deg);opacity:0;animation:stampin .45s cubic-bezier(.2,1.6,.4,1) forwards}
+.s1{color:#0f8a4a;animation-delay:.8s}.s2{color:#0067b8;animation-delay:1.3s}.s3{color:#c0336d;animation-delay:1.8s}
+@keyframes stampin{from{opacity:0;transform:rotate(-6deg) scale(1.8)}to{opacity:.92;transform:rotate(-6deg) scale(1)}}
+.sign{font-family:"Bricolage Grotesque";font-size:20px;color:var(--navy2);margin:34px 0 22px}
+.cta.c{justify-content:center}
+@media (max-width:900px){.files{grid-template-columns:1fr;max-width:420px}.f-b{transform:rotate(.8deg)}}
+@media (prefers-reduced-motion:reduce){.stamp{animation:none;opacity:.92}}
 footer{padding-block:36px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .sim{display:inline-block;background:#fff6d6;color:#7a5a00;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600}
@@ -131,20 +155,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <a class="l" href="#how">How it works</a><a class="l" href="#try">Try it</a><a class="l" href="#demo">Demo</a>
 <a class="btn p sm" href="/console">Open console</a></div></nav>
 
-<header class="hero"><div class="wrap">
-  <div class="reveal">
-    <span class="tag">Built for Paytm Build for India · Track 3</span>
-    <h1>Diagnose before you <em>dispatch.</em></h1>
-    <p class="lede">Blossom is a team of six AI agents that works out why a merchant's KYC file is stuck before anyone rides out. Some files close from records, some need one tap in the merchant's app, the rest get one verified visit. A Paytm employee makes every decision.</p>
-    <div class="cta"><a class="btn p" href="#try">Try the live demo →</a><a class="btn s" href="#demo"><svg class="svgi" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/></svg> Watch 2-min video</a></div>
+<header class="hero"><div class="wrap hx">
+  <h1 class="big reveal">Diagnose
+    <span class="mascot-in" title="Tap me"><span class="say2">Hi! I'm Blossom</span><span class="mbody"><span class="face"></span><i class="blush l"></i><i class="blush r"></i></span></span>
+    before<br>you <em>dispatch.</em></h1>
+  <p class="lede2 reveal">Six flower agents find out why a merchant's KYC file came back. Then exactly one thing happens:</p>
+  <div class="files reveal">
+    <div class="file f-a"><span class="tabk">KYC file · Jain General Store</span><span class="was">Returned: name mismatch</span><span class="why">Board shows the trade name. PAN, GST and bank agree.</span><span class="stamp s1">Closed from records</span></div>
+    <div class="file f-b"><span class="tabk">KYC file · Kulkarni Medicals</span><span class="was">Returned: PAN name differs</span><span class="why">Married name. She shares her certificate in the app; code checks it six ways.</span><span class="stamp s2">One tap in the app</span></div>
+    <div class="file f-c"><span class="tabk">KYC file · Yadav Sweets</span><span class="was">Returned: no response</span><span class="why">Still trading. She books the slot and confirms the visitor herself.</span><span class="stamp s3">One verified visit</span></div>
   </div>
-  <figure class="reveal mascot" aria-label="Blossom, a pink flower mascot, waving hi">
-    <div class="say">Hi! I'm <b>Blossom</b><br><span>I find out why your KYC is stuck.</span></div>
-    <div class="mbody"><div class="face"></div><i class="blush l"></i><i class="blush r"></i></div>
-    <div class="shadow"></div>
-    <div class="float f1"><i style="background:var(--ok)">✓</i>Marriage certificate · 6/6 checks</div>
-    <div class="float f2"><i style="background:var(--navy)">₹</i>Settlements restarted</div>
-  </figure>
+  <p class="sign reveal">…and a Paytm employee signs every one.</p>
+  <div class="cta c reveal"><a class="btn p" href="#try">Try the live demo</a><a class="btn s" href="#demo">Watch the 2-minute film</a></div>
 </div></header>
 
 <div class="wrap"><div class="stats reveal">
@@ -235,7 +257,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const face=document.querySelector('.face'),say=document.querySelector('.say');
+const face=document.querySelector('.mascot-in .face'),say=document.querySelector('.say2');
 const show=x=>{if(face)face.style.backgroundPosition=x==='speak'?'100% 0':x==='blink'?'50% 0':'0 0'};
 function talk(){show('speak');let n=0;const t=setInterval(()=>{show(n++%2?'speak':'happy');if(n>5){clearInterval(t);show('happy')}},170)}
 setTimeout(talk,500);
