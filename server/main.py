@@ -420,17 +420,21 @@ def activity(request: Request):
     agents = ("CMD", "INV", "PLN", "LIA", "MIS", "DOS")
     since = time.time() - 86400
     counts = {a: 0 for a in agents}
-    for r in D.q("SELECT actor, COUNT(*) n FROM events WHERE ts>? AND kind IN ('tool','span','message','dossier','mission','night_plan','saathi') GROUP BY actor", (since,)):
+    tools = {a: 0 for a in agents}
+    for r in D.q("SELECT actor, kind, COUNT(*) n FROM events WHERE ts>? AND kind IN ('tool','span','night_plan','saathi') GROUP BY actor, kind", (since,)):
         if r["actor"] in counts:
-            counts[r["actor"]] = r["n"]
+            if r["kind"] == "tool":
+                tools[r["actor"]] += r["n"]
+            else:
+                counts[r["actor"]] += r["n"]
     recent = D.q("""SELECT e.ts, e.actor, e.kind, e.case_id, e.payload, m.owner_name FROM events e LEFT JOIN cases c ON c.id=e.case_id
                     LEFT JOIN merchants m ON m.id=c.merchant_id WHERE e.actor IN ('CMD','INV','PLN','LIA','MIS','DOS','GATE','CODE') AND e.kind!='tool'
-                    ORDER BY e.id DESC LIMIT 10""")
+                    ORDER BY e.id DESC LIMIT 60""")
     for r in recent:
         r["payload"] = _j(r["payload"], {})
     working = [{"case": cid, "name": (D.one("SELECT m.owner_name FROM cases c JOIN merchants m ON m.id=c.merchant_id WHERE c.id=?", (cid,)) or {}).get("owner_name"),
                 "last": (D.one("SELECT actor FROM events WHERE case_id=? ORDER BY id DESC LIMIT 1", (cid,)) or {}).get("actor")} for cid in list(W.RUNNING)]
-    return {"working": working, "counts": counts, "recent": recent, "night": CMD.NIGHT.get("state")}
+    return {"working": working, "counts": counts, "tools": tools, "recent": recent, "night": CMD.NIGHT.get("state")}
 
 
 @app.post("/api/admin/demo-prep")

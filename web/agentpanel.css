@@ -29,3 +29,21 @@
 .kpi .kico svg{width:18px;height:18px}
 .kpi b{color:var(--kc,var(--fg))}
 @media (max-width:1200px){.agent-hero{grid-template-columns:1fr}}
+/* v2 agent panel */
+.ap{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1.5fr) minmax(260px,1.1fr);gap:22px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-bottom:16px}
+.ap-head{display:flex;gap:14px;align-items:flex-start}.ap-av{flex:none}
+.ap-k{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:flex;gap:8px;align-items:center}
+.ap-live{background:#e2457f;color:#fff;border-radius:99px;padding:1px 7px;font-size:10px;letter-spacing:.06em;animation:apl 1.4s ease-in-out infinite}@keyframes apl{50%{opacity:.55}}
+.ap-h{font:700 22px var(--display);margin:2px 0 4px;color:var(--fg)}.ap-p{margin:0;font-size:13px;color:var(--dim);line-height:1.45}
+.ap-agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;align-content:start}
+.ap-ag{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:7px 10px;border-radius:12px;border:1px solid transparent}
+.ap-ag.on{border-color:#f3c3d5;background:#fff6f9}.ap-ag.on svg{animation:apspin 1.2s ease-in-out infinite}@keyframes apspin{50%{transform:rotate(20deg) scale(1.1)}}
+.ap-ag b{display:block;font-size:13.5px}.ap-ag small{display:block;font-size:11.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-n{text-align:right}.ap-n b{font:700 18px var(--display)}.ap-n small{font-size:10.5px}
+.ap-feed{border-left:1px solid var(--line);padding-left:20px;min-width:0}
+.ap-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f1f3f8;text-decoration:none;color:var(--fg)}
+.ap-row:last-child{border-bottom:0}.ap-row:hover b{color:var(--acc)}
+.ap-fl{display:flex}.ap-fl svg+svg{margin-left:-6px}
+.ap-t{min-width:0}.ap-t b{display:block;font-size:13px}.ap-t span{display:block;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-row time{font-size:11.5px;color:var(--faint);white-space:nowrap}
+@media (max-width:1200px){.ap{grid-template-columns:1fr}.ap-feed{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}}

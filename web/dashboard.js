@@ -29,62 +29,72 @@ function lineChart(hours, series) {
   </svg>`;
 }
 
+const NOWB = [['Not started', ['INTAKE'], '#c9d1df'], ['Agents working', ['INVESTIGATING', 'EVIDENCE_READY', 'PLANNED', 'RETURNED'], '#2f6fd6'],
+  ['Waiting on merchant', ['WAITING_MERCHANT', 'VISIT_REQUESTED', 'VISIT_CONFIRMED', 'PAUSED'], '#0f9d8a'], ['With a person', ['ABSTAINED', 'SUPERVISOR_REVIEW', 'PENDING_APPROVAL', 'INVESTIGATING_FRAUD'], '#d98a00'],
+  ['Done', ['LIVE', 'CLOSED_OWNER_CHANGED', 'REJECTED', 'CLOSED'], '#0f8a4a']];
+
 async function dashboard() {
-  const d = await api('/api/dashboard');
+  const [d, cases] = await Promise.all([api('/api/dashboard'), api('/api/cases').catch(() => [])]);
   const k = d.kpi, b = d.budget;
   const nightPct = b.night_spent_inr / b.night_inr;
-  const KI = { stack: 'M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 17l8 4 8-4', search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5', check: 'M5 12l5 5 9-10', road: 'M8 3L5 21M16 3l3 18M12 4v3M12 11v3M12 18v2', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', coin: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9h6M9 12h6M11 9c3 0 3 6 0 6l4 3' };
-  const tile = (v, l, sub, tone, ico, col) => `<div class="card kpi" style="--kc:${tone ? `var(--${tone})` : col}"><span class="kico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${KI[ico]}"/></svg></span><span>${l}</span><b class="num">${v}</b><i>${sub}</i></div>`;
+  const KI = { stack: 'M4 7l8-4 8 4-8 4zM4 12l8 4 8-4M4 17l8 4 8-4', search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5', check: 'M5 12l5 5 9-10', coin: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9h6M9 12h6M11 9c3 0 3 6 0 6l4 3' };
+  const tile = (href, v, l, sub, ico, col) => `<a class="card kpi kpi2" href="${href}" style="--kc:${col}"><span class="kico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${KI[ico]}"/></svg></span><span>${l}</span><b class="num">${v}</b><i>${sub}</i></a>`;
+  const buckets = NOWB.map(([n, st, c]) => ({ n, c, v: cases.filter(x => st.includes(x.status)).length }));
+  const other = cases.length - buckets.reduce((a, x) => a + x.v, 0);
+  if (other > 0) buckets.push({ n: 'Other', c: '#8a93a5', v: other });
+  const total = Math.max(1, cases.length);
+  const acts = d.activity.runs.concat(d.activity.messages, d.activity.decisions, d.activity.visits).reduce((a, x) => a + x, 0);
+  const gated = k.investigated ? `${Math.round((k.gate_pass_rate || 0) * k.investigated)} of ${k.investigated} cleared the 0.90 gate` : 'none yet';
+  const LANG = { mr: 'Marathi', hi: 'Hindi', en: 'English', ta: 'Tamil', te: 'Telugu', bn: 'Bengali', gu: 'Gujarati', kn: 'Kannada' };
+  const tabs = [
+    ['Root causes', barList(d.diagnoses, { label: r => pretty(r.diagnosis), value: r => r.cases, tip: r => `${pretty(r.diagnosis)}: ${r.cases} cases, ${r.cleared} cleared the gate` })],
+    ['Time stuck', barList(d.aging, { label: r => r.bucket, value: r => r.cases })],
+    ['Value band', barList(d.by_value, { label: r => pretty(r.key) + ' value', value: r => r.cases, tip: r => `${pretty(r.key)}: ${r.cases} cases, ${r.ready} ready` })],
+    ['Language', barList(d.by_language, { label: r => LANG[r.key] || r.key, value: r => r.cases })],
+    ['City', `<div class="tablewrap"><table><tr><th>City</th><th class="num">Cases</th><th class="num">Investigated</th><th class="num">Cleared gate</th><th class="num">With a person</th><th class="num">Ready</th></tr>${d.by_city.map(c => `<tr><td>${esc(c.key)}</td><td class="num">${c.cases}</td><td class="num">${c.investigated}</td><td class="num">${c.cleared}</td><td class="num">${c.with_people}</td><td class="num">${c.ready}</td></tr>`).join('')}</table></div>`]];
+  const capY = 52 - b.per_case_inr / Math.max(b.per_case_inr, ...d.run_costs, .01) * 48;
   view.innerHTML = `
-  <div class="pagehead"><div><h1>KYC backlog dashboard</h1>
-    <p class="sub">Live from the case database · updated ${new Date(d.as_of * 1000).toLocaleTimeString('en-IN')} · merchants and KYC sources are <span class="tag sim">simulated</span></p></div>
-    <div class="row">${ME.role === 'ops_admin' ? '<button id="demoprep">Prepare demo</button><button id="sendrep" class="primary">Email report now</button>' : ''}<a class="btn" href="#night">Open cases</a><a class="btn" href="#queues">People's queues</a></div></div>
+  <div class="pagehead"><div><h1>KYC backlog</h1>
+    <p class="sub">Live from the case database · ${new Date(d.as_of * 1000).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })} · merchants and sources <span class="tag sim">simulated</span></p></div>
+    <div class="row dh-actions">${ME.role === 'ops_admin' ? '<button id="demoprep" class="primary">Prepare demo</button><button id="sendrep" class="ghost">Email report</button>' : ''}<a class="ghost" href="#night">All cases</a><a class="ghost" href="#queues">Queues</a></div></div>
+  ${k.overdue ? `<a class="alert-strip" href="#queues"><b>${k.overdue} overdue</b> · ${k.with_people} cases are with a person. Open the queues →</a>` : ''}
   <div id="agentbox"></div>
-  <div class="grid g6">
-    ${tile(fmt(k.cases), 'Stuck KYC cases', `median ${fmt(k.median_days_stuck)} days stuck`, null, 'stack', '#e8634f')}
-    ${tile(fmt(k.investigated), 'Investigated by Blossom', `${pct(k.gate_pass_rate)} cleared the 90% gate`, null, 'search', '#2f6fd6')}
-    ${tile(fmt(k.with_approver_or_live), 'Ready for approver or live', `${fmt(k.live)} live · ${fmt(k.approvals)} approved, ${fmt(k.returns)} returned`, 'ok', 'check')}
-    ${tile(fmt(k.no_field_trip), 'Moving with no field trip', `${fmt(k.field_visits)} visit${k.field_visits === 1 ? '' : 's'} booked by owners`, null, 'road', '#0f9d8a')}
-    ${tile(fmt(k.overdue), 'Overdue with an owner', `${fmt(k.with_people)} cases with a person now`, k.overdue ? 'bad' : null, 'clock', '#d98a00')}
-    ${tile(rupee(k.spend_inr), 'Agent spend so far', `${rupee(k.cost_per_ready_case_inr)} per ready case · ${k.median_run_min ?? '—'} min per run`, null, 'coin', '#7a5af5')}
+  <div class="grid g4">
+    ${tile('#night', fmt(k.cases), 'Stuck KYC cases', `median ${fmt(k.median_days_stuck)} days stuck`, 'stack', '#e8634f')}
+    ${tile('#traces', fmt(k.investigated), 'Investigated by Blossom', gated, 'search', '#2f6fd6')}
+    ${tile(ME.role === 'approver' ? '#approver' : '#queues', fmt(k.with_approver_or_live), 'With approver or live', `${fmt(k.live)} live · ${fmt(k.returns)} returned`, 'check', '#0f8a4a')}
+    ${tile('#data', rupee(b.night_spent_inr), 'Agent spend, last 24 h', `of ${rupee(b.night_inr)} cap · ${rupee(k.cost_per_ready_case_inr)} per ready case`, 'coin', '#7a5af5')}
   </div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="card"><h2>Where every case is <span class="hint">· cases that reached each stage</span></h2>
-      <div class="funnel">${d.funnel.map(f => `<div class="st" data-tip="${f.stage}: ${f.cases} of ${k.cases} cases"><span>${f.stage}</span><span><span class="f" style="display:block;width:${f.cases / Math.max(1, k.cases) * 100}%"></span></span><span class="num">${f.cases} · ${pct(f.cases / Math.max(1, k.cases))}</span></div>`).join('')}</div></div>
-    <div class="card"><h2>Agent budget <span class="hint">· enforced in code</span></h2>
-      <div class="row" style="justify-content:space-between;align-items:baseline"><span class="big num" style="font-size:38px">${rupee(b.night_spent_inr)}</span><span class="muted small">of ${rupee(b.night_inr)} in the last 24 h</span></div>
-      <div class="gauge budget ${nightPct > .8 ? 'hot' : ''}" style="margin:10px 0 6px"><i style="width:${Math.min(100, nightPct * 100)}%"></i></div>
-      <p class="small muted">Each case may use at most ${rupee(b.per_case_inr)} across all its runs; past that it goes to an analyst. When the 24-hour budget is used up, the night run stops.</p>
-      <h2 style="margin-top:12px">Cost of the last ${d.run_costs.length} runs</h2>
-      <svg class="chart" viewBox="0 0 300 60" role="img" aria-label="cost per run">${d.run_costs.map((c, i) => { const m = Math.max(b.per_case_inr, ...d.run_costs), w = 300 / Math.max(1, d.run_costs.length); return `<rect x="${i * w + 1}" y="${58 - c / m * 56}" width="${Math.max(2, w - 2)}" height="${Math.max(1, c / m * 56)}" rx="2" fill="var(--s1)" data-tip="run ${i + 1}: ${rupee(c)}"/>`; }).join('')}
-        <line x1="0" x2="300" y1="${58 - b.per_case_inr / Math.max(b.per_case_inr, ...d.run_costs, 0.01) * 56}" y2="${58 - b.per_case_inr / Math.max(b.per_case_inr, ...d.run_costs, 0.01) * 56}" stroke="var(--bad)" stroke-dasharray="4 3"/></svg>
-      <p class="small muted">Dashed line: per-case cap.</p></div>
-  </div>
-  <div class="grid g2" style="margin-top:14px">
-    <div class="card"><h2>Activity in the last 24 hours <span class="hint">· from the event log</span></h2>
-      ${lineChart(d.activity.hours, [{ name: 'Investigations finished', values: d.activity.runs, color: 'var(--s1)' }, { name: 'Merchant messages', values: d.activity.messages, color: 'var(--s2)' },
-        { name: 'Approver decisions', values: d.activity.decisions, color: 'var(--s3)' }, { name: 'Visits', values: d.activity.visits, color: 'var(--s4)' }])}</div>
+    <div class="card"><h2>Where the ${cases.length} cases are now</h2>
+      <div class="stack" role="img" aria-label="${buckets.map(x => `${x.n} ${x.v}`).join(', ')}">${buckets.filter(x => x.v).map(x => `<span style="width:${x.v / total * 100}%;background:${x.c}" data-tip="${x.n}: ${x.v} of ${cases.length}"></span>`).join('')}</div>
+      <div class="stack-legend">${buckets.map(x => `<a href="#night" class="${x.v ? '' : 'zero'}"><i style="background:${x.c}"></i><span>${x.n}</span><b class="num">${x.v}</b></a>`).join('')}</div>
+      <p class="small muted" style="margin:12px 0 0">Every case is in exactly one place. Click a group to open the case list.</p></div>
     <div class="card"><h2>Who owes the next step</h2>
       <div class="tablewrap"><table><tr><th>Owner</th><th class="num">Cases</th><th class="num">Overdue</th><th>Longest wait</th></tr>
       ${d.by_owner.map(o => `<tr><td>${esc(o.owner)}</td><td class="num">${o.cases}</td><td class="num">${o.overdue ? `<span class="tag bad">${o.overdue}</span>` : '0'}</td><td class="small">${o.oldest_h ? ago(o.oldest_h) : 'not started'}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Nobody owes anything.</td></tr>'}</table></div></div>
   </div>
-  <div class="grid g3" style="margin-top:14px">
-    <div class="card"><h2>Root causes found</h2>${barList(d.diagnoses, { label: r => pretty(r.diagnosis), value: r => r.cases, tip: r => `${pretty(r.diagnosis)}: ${r.cases} cases, ${r.cleared} cleared the gate` })}</div>
-    <div class="card"><h2>How long open cases have been stuck</h2>${barList(d.aging, { label: r => r.bucket, value: r => r.cases })}</div>
-    <div class="card"><h2>Merchant value band</h2>${barList(d.by_value, { label: r => pretty(r.key) + ' value', value: r => r.cases, tip: r => `${pretty(r.key)}: ${r.cases} cases, ${r.ready} ready` })}
-      <h2 style="margin-top:14px">App language</h2>${barList(d.by_language, { label: r => ({ mr: 'Marathi', hi: 'Hindi', en: 'English', ta: 'Tamil', te: 'Telugu', bn: 'Bengali', gu: 'Gujarati', kn: 'Kannada' }[r.key] || r.key), value: r => r.cases })}</div>
-  </div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="card"><h2>By city</h2><div class="tablewrap"><table><tr><th>City</th><th>Cases</th><th class="num">Investigated</th><th class="num">Cleared gate</th><th class="num">With a person</th><th class="num">Ready</th></tr>
-      ${d.by_city.map(c => `<tr><td>${esc(c.key)}</td><td style="min-width:120px"><div class="bar" style="grid-template-columns:1fr 30px"><span class="track"><span class="fill" style="width:${c.cases / d.by_city[0].cases * 100}%"></span></span><span class="v">${c.cases}</span></div></td>
-        <td class="num">${c.investigated}</td><td class="num">${c.cleared}</td><td class="num">${c.with_people}</td><td class="num">${c.ready}</td></tr>`).join('')}</table></div></div>
-    <div class="card"><h2>Closest to deadline</h2><div class="tablewrap"><table><tr><th>Merchant</th><th>City</th><th class="num">Due in</th><th>Status</th><th>Owed by</th></tr>
-      ${d.due_soon.map(c => `<tr class="click" data-c="${c.case}"><td>${esc(c.name)}<div class="small muted mono">${c.case}</div></td><td>${esc(c.city)}</td><td class="num">${c.due_in_days} d</td><td>${status(c.status)}</td><td>${ownerCell(c)}</td></tr>`).join('')}</table></div></div>
-  </div>`;
+    <div class="card"><h2>Closest to deadline</h2><div class="tablewrap"><table><tr><th>Merchant</th><th>City</th><th class="num">Due in</th><th>Status</th></tr>
+      ${d.due_soon.slice(0, 6).map(c => `<tr class="click" data-c="${c.case}"><td>${esc(c.name)}<div class="small muted mono">${c.case}</div></td><td>${esc(c.city)}</td><td class="num">${c.due_in_days} d</td><td>${status(c.status)}</td></tr>`).join('')}</table></div></div>
+    <div class="card"><h2>Agent budget <span class="hint">· enforced in code</span></h2>
+      <div class="row" style="justify-content:space-between;align-items:baseline"><span class="num" style="font:700 30px var(--display)">${rupee(b.night_spent_inr)}</span><span class="muted small">of ${rupee(b.night_inr)} in the last 24 h</span></div>
+      <div class="gauge budget ${nightPct > .8 ? 'hot' : ''}" style="margin:10px 0 12px"><i style="width:${Math.min(100, nightPct * 100)}%"></i></div>
+      ${d.run_costs.length ? `<svg class="chart" viewBox="0 0 300 54" role="img" aria-label="cost per run against the per-case cap">${d.run_costs.map((c, i) => { const m = Math.max(b.per_case_inr, ...d.run_costs), w = 300 / Math.max(1, d.run_costs.length); return `<rect x="${i * w + 2}" y="${52 - c / m * 48}" width="${Math.max(3, w - 4)}" height="${Math.max(1, c / m * 48)}" rx="3" fill="var(--s1)" data-tip="run ${i + 1}: ${rupee(c)}"/>`; }).join('')}
+        <line x1="0" x2="300" y1="${capY}" y2="${capY}" stroke="var(--bad)" stroke-dasharray="4 3"/></svg>
+        <p class="small muted" style="margin:6px 0 0">Cost of the last ${d.run_costs.length} runs. Dashed line: ${rupee(b.per_case_inr)} per-case cap; past it a case goes to an analyst.</p>` : '<p class="small muted">No runs yet.</p>'}</div>
+  </div>
+  ${acts >= 5 ? `<div class="card" style="margin-top:14px"><h2>Activity in the last 24 hours</h2>
+      ${lineChart(d.activity.hours, [{ name: 'Investigations finished', values: d.activity.runs, color: 'var(--s1)' }, { name: 'Merchant messages', values: d.activity.messages, color: 'var(--s2)' },
+        { name: 'Approver decisions', values: d.activity.decisions, color: 'var(--s3)' }, { name: 'Visits', values: d.activity.visits, color: 'var(--s4)' }])}</div>` : ''}
+  <details class="card breakdown" style="margin-top:14px"><summary><h2 style="margin:0">Backlog breakdown</h2><span class="hint">root causes · time stuck · value · language · city</span></summary>
+    <div class="tabs" role="tablist">${tabs.map(([n], i) => `<button role="tab" class="tab ${i ? '' : 'on'}" data-tab="${i}" aria-selected="${!i}">${n}</button>`).join('')}</div>
+    ${tabs.map(([, h], i) => `<div class="tabp" data-p="${i}" ${i ? 'hidden' : ''}>${h}</div>`).join('')}</details>`;
   view.querySelectorAll('tr.click').forEach(tr => tr.onclick = () => location.hash = '#case/' + tr.dataset.c);
+  view.querySelectorAll('.tab').forEach(t => t.onclick = () => { view.querySelectorAll('.tab').forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', x === t); }); view.querySelectorAll('.tabp').forEach(p => p.hidden = p.dataset.p !== t.dataset.tab); });
   agentPanel($('#agentbox'));
   if ($('#demoprep')) $('#demoprep').onclick = async () => { try { await api('/api/admin/demo-prep', {}); toast('Blossom is preparing one live case per root cause. The report email follows when it finishes.'); } catch (e) { toast(e.message); } };
-  if ($('#sendrep')) $('#sendrep').onclick = async () => { const b = $('#sendrep'); b.disabled = true; b.textContent = 'Building Excel and audio…'; try { const r = await api('/api/report/send', {}); toast(r.emailed ? `Report emailed to ${r.to}${r.audio ? ' with the audio summary' : ''}` : 'Report saved, email failed: ' + (r.email_error || '')); } catch (e) { toast(e.message); } b.disabled = false; b.textContent = 'Email report now'; };
+  if ($('#sendrep')) $('#sendrep').onclick = async () => { const bt = $('#sendrep'); bt.disabled = true; bt.textContent = 'Building Excel and audio…'; try { const r = await api('/api/report/send', {}); toast(r.emailed ? `Report emailed to ${r.to}${r.audio ? ' with the audio summary' : ''}` : 'Report saved, email failed: ' + (r.email_error || '')); } catch (e) { toast(e.message); } bt.disabled = false; bt.textContent = 'Email report'; };
   poll = setInterval(() => { if (location.hash.startsWith('#dashboard')) agentPanel($('#agentbox')); }, 5000);
 }
 
