@@ -50,7 +50,7 @@ h2{font-size:clamp(28px,3.4vw,40px);color:var(--navy2);margin-bottom:12px}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .role{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s;text-decoration:none}
 .role:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,26,69,.1)}
-.role .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px}
+.role .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:var(--navy)}
 .role h3{font-size:21px}
 .role p{margin:0;color:var(--dim);font-size:15px;flex:1}
 .role .go{font-weight:700;color:var(--navy)}
@@ -68,7 +68,7 @@ h2{font-size:clamp(28px,3.4vw,40px);color:var(--navy2);margin-bottom:12px}
 .fc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
 .fc b{display:block;font:700 17px "Bricolage Grotesque";margin:10px 0 4px;color:var(--navy2)}
 .fc p{margin:0;font-size:14.5px;color:var(--dim)}
-.fc .e{font-size:22px}
+.fc .e{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#eef3fb;color:var(--navy)}
 .agents{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .agents span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
 .agents span i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
@@ -116,6 +116,7 @@ video{width:100%;border-radius:20px;background:#000;box-shadow:0 30px 60px rgba(
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .mascot .f1{left:0;bottom:24%}.mascot .f2{right:0;top:38%}
 @media (prefers-reduced-motion:reduce){.mbody,.blush,.shadow,.say{animation:none}}
+.forp{display:inline-flex;align-items:baseline;gap:5px;margin-left:8px;font:600 12px Figtree,sans-serif;color:#5a6478;background:#fff;border:1px solid #e3e8f0;border-radius:999px;padding:3px 10px}.forp .ptlogo{height:18px;width:auto;align-self:center}.forp .pt{font:800 15px Figtree,sans-serif;letter-spacing:-.02em}.forp .pa{color:#00296b}.forp .tm{color:#00b9f1}
 footer{padding-block:36px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .sim{display:inline-block;background:#fff6d6;color:#7a5a00;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600}
@@ -126,19 +127,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><img src="/static/blossom/avatar.png" alt=""><b>Blossom</b><span class="sp"></span>
+<nav><div class="wrap"><img src="/static/blossom/avatar.png" alt=""><b>Blossom</b><span class="forp">for <img class="ptlogo" src="/static/brand/paytm.svg" alt="Paytm"></span><span class="sp"></span>
 <a class="l" href="#how">How it works</a><a class="l" href="#try">Try it</a><a class="l" href="#demo">Demo</a>
 <a class="btn p sm" href="/console">Open console</a></div></nav>
 
 <header class="hero"><div class="wrap">
   <div class="reveal">
-    <span class="tag">Paytm Build for India · Track 3</span>
+    <span class="tag">Built for Paytm Build for India · Track 3</span>
     <h1>Diagnose before you <em>dispatch.</em></h1>
     <p class="lede">Blossom is a team of six AI agents that works out why a merchant's KYC file is stuck before anyone rides out. Some files close from records, some need one tap in the merchant's app, the rest get one verified visit. A Paytm employee makes every decision.</p>
-    <div class="cta"><a class="btn p" href="#try">Try the live demo →</a><a class="btn s" href="#demo">▶ Watch 2-min video</a></div>
+    <div class="cta"><a class="btn p" href="#try">Try the live demo →</a><a class="btn s" href="#demo"><svg class="svgi" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/></svg> Watch 2-min video</a></div>
   </div>
   <figure class="reveal mascot" aria-label="Blossom, a pink flower mascot, waving hi">
-    <div class="say">Hi! I'm <b>Blossom</b> 🌸<br><span>I find out why your KYC is stuck.</span></div>
+    <div class="say">Hi! I'm <b>Blossom</b><br><span>I find out why your KYC is stuck.</span></div>
     <div class="mbody"><div class="face"></div><i class="blush l"></i><i class="blush r"></i></div>
     <div class="shadow"></div>
     <div class="float f1"><i style="background:var(--ok)">✓</i>Marriage certificate · 6/6 checks</div>
@@ -157,9 +158,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <div class="k">Try it live</div><h2>Three apps, one stuck file</h2>
   <p class="sub">Every screen is live on AWS Mumbai with real agents on Amazon Bedrock. Merchants and sources are synthetic and labelled <span class="sim">simulated</span>. Demo PIN: <b>1234</b>.</p>
   <div class="roles">
-    <a class="role reveal" href="/console"><span class="ic" style="background:#e6f0ff">🧭</span><h3>Ops console</h3><p>Run the agents on a stuck case, watch the case trace fill, approve as Meera, see agent traces, queues and budgets.</p><small>Sign in as Neha (ops admin) or Meera (approver)</small><span class="go">Open console →</span></a>
-    <a class="role reveal" href="/m"><span class="ic" style="background:#fde8ef">🏪</span><h3>Merchant app</h3><p>The shop owner's view: one clear request in their language, share a document from DigiLocker, get a receipt, talk to Phulwanti.</p><small>Best on your phone</small><span class="go">Open merchant app →</span></a>
-    <a class="role reveal" href="/f"><span class="ic" style="background:#e4f6ec">🛵</span><h3>Field app</h3><p>Ravi's view: only owner-booked visits, a one-trip brief, check-in the owner confirms in their own app, OTP that never touches his phone.</p><small>Sign in as Ravi</small><span class="go">Open field app →</span></a>
+    <a class="role reveal" href="/console"><span class="ic" style="background:#e6f0ff"><svg class="svgi" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></span><h3>Ops console</h3><p>Run the agents on a stuck case, watch the case trace fill, approve as Meera, see agent traces, queues and budgets.</p><small>Sign in as Neha (ops admin) or Meera (approver)</small><span class="go">Open console →</span></a>
+    <a class="role reveal" href="/m"><span class="ic" style="background:#fde8ef"><svg class="svgi" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0"/><path d="M10 20v-5h4v5"/></svg></span><h3>Merchant app</h3><p>The shop owner's view: one clear request in their language, share a document from DigiLocker, get a receipt, talk to Phulwanti.</p><small>Best on your phone</small><span class="go">Open merchant app →</span></a>
+    <a class="role reveal" href="/f"><span class="ic" style="background:#e4f6ec"><svg class="svgi" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Field app</h3><p>Ravi's view: only owner-booked visits, a one-trip brief, check-in the owner confirms in their own app, OTP that never touches his phone.</p><small>Sign in as Ravi</small><span class="go">Open field app →</span></a>
   </div>
 </div></section>
 
@@ -213,12 +214,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <section style="padding-top:0"><div class="wrap">
   <div class="k">Built in</div><h2>Everything a regulated team needs</h2>
   <div class="feat">
-    <div class="fc reveal"><span class="e">🛡️</span><b>Sandbox and guardrails</b><p>Read-only tools, hidden-instruction scanner, output guard, quiet hours, two messages a day, two-person kill switch.</p></div>
-    <div class="fc reveal"><span class="e">📄</span><b>Document checks in code</b><p>Seven document types from DigiLocker; forged or mismatched copies go to an analyst and fraud, never to approval.</p></div>
-    <div class="fc reveal"><span class="e">🔍</span><b>Agent traces</b><p>Every run as a waterfall: each agent, tool call, handoff, tokens and rupees.</p></div>
-    <div class="fc reveal"><span class="e">₹</span><b>Budgets enforced</b><p>₹3 per case and ₹75 per day. Over budget, the case goes to a person and the night run stops.</p></div>
-    <div class="fc reveal"><span class="e">📧</span><b>Report after every run</b><p>An Excel of every case plus a spoken ElevenLabs summary, emailed to ops through Amazon SES.</p></div>
-    <div class="fc reveal"><span class="e">🇮🇳</span><b>India-hosted</b><p>Agents and data in AWS Mumbai. Only the optional voice call leaves India, carrying status words only.</p></div>
+    <div class="fc reveal"><span class="e"><svg class="svgi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Sandbox and guardrails</b><p>Read-only tools, hidden-instruction scanner, output guard, quiet hours, two messages a day, two-person kill switch.</p></div>
+    <div class="fc reveal"><span class="e"><svg class="svgi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg></span><b>Document checks in code</b><p>Seven document types from DigiLocker; forged or mismatched copies go to an analyst and fraud, never to approval.</p></div>
+    <div class="fc reveal"><span class="e"><svg class="svgi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><b>Agent traces</b><p>Every run as a waterfall: each agent, tool call, handoff, tokens and rupees.</p></div>
+    <div class="fc reveal"><span class="e"><svg class="svgi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10M7 8h10M7 4c5 0 7 2 7 4s-2 5-7 5l7 7"/></svg></span><b>Budgets enforced</b><p>₹3 per case and ₹75 per day. Over budget, the case goes to a person and the night run stops.</p></div>
+    <div class="fc reveal"><span class="e"><svg class="svgi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><b>Report after every run</b><p>An Excel of every case plus a spoken ElevenLabs summary, emailed to ops through Amazon SES.</p></div>
+    <div class="fc reveal"><span class="e"><svg class="svgi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 00-14 0c0 5 7 12 7 12z"/><path d="M9 10l2 2 4-4"/></svg></span><b>India-hosted</b><p>Agents and data in AWS Mumbai. Only the optional voice call leaves India, carrying status words only.</p></div>
   </div>
 </div></section>
 
@@ -229,7 +230,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     <a class="btn s" href="/console" style="margin-top:10px">Now try it yourself →</a></div>
 </div></section>
 
-<footer><div class="wrap"><span>Blossom · re-KYC agent suite · Paytm Build for India 2026 · synthetic data, sources simulated</span>
+<footer><div class="wrap"><span>Blossom · re-KYC agent suite · Paytm Build for India 2026 · synthetic data, sources simulated · an independent hackathon project, not an official Paytm product</span>
 <span><a href="https://github.com/sabaka3560/blossom-rekyc-agent">GitHub</a> · <a href="/console">Console</a> · <a href="/m">Merchant</a> · <a href="/f">Field</a></span></div></footer>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});

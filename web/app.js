@@ -241,7 +241,7 @@ async function merchant(cid) {
     <div class="card"><h2>Messages in the merchant's inbox · ${msgs.length}</h2>
       ${msgs.map(m => `<div class="ev" style="grid-template-columns:1fr"><div><div style="font:16px/1.45 'Tiro Devanagari Marathi','Tiro Devanagari Hindi',serif">${esc(m.text)}</div><div class="small muted">${esc(m.request_id)} · ${new Date(m.ts * 1000).toLocaleString('en-IN')} · ${esc(m.state)}</div></div></div>`).join('') || '<p class="muted small">Nothing sent yet.</p>'}</div>
     <div class="card"><h2>Phulwanti conversation · ${sl.log.length}</h2>
-      ${sl.log.map(l => `<div class="small" style="margin:6px 0"><b>${l.who === 'merchant' ? esc(c.owner_name.split(' ')[0]) : 'Phulwanti'}</b>${l.channel === 'voice' ? ' 🎙' : ''}: ${esc(l.text)}${l.action ? ` <span class="tag">${esc(l.action.replace('_', ' '))}</span>` : ''}</div>`).join('') || '<p class="muted small">No conversation yet.</p>'}
+      ${sl.log.map(l => `<div class="small" style="margin:6px 0"><b>${l.who === 'merchant' ? esc(c.owner_name.split(' ')[0]) : 'Phulwanti'}</b>${l.channel === 'voice' ? ' ' : ''}: ${esc(l.text)}${l.action ? ` <span class="tag">${esc(l.action.replace('_', ' '))}</span>` : ''}</div>`).join('') || '<p class="muted small">No conversation yet.</p>'}
       <p class="small muted">Voice: ${sl.voice ? '<span class="tag ok">on · ElevenLabs speech</span>' : '<span class="tag warn">off · no ElevenLabs key on the server</span>'}</p></div>
   </div>
   <div class="grid g2" style="margin-top:14px">

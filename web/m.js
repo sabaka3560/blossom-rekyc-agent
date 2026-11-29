@@ -70,7 +70,7 @@ function render() {
   if (screen === 'kyc') body = `<div class="sheet"><button class="back" id="bk">← Home</button>
       ${v && v.confirm_visitor ? `<div class="msg" style="border-color:#f0b429;background:#fff8e6"><b>Is this person at your counter right now?</b><div style="margin-top:6px">${esc(v.visitor)}</div><div class="note">Confirm only if you booked this visit and can see them. Never hand over your phone.</div>
         <button class="btn primary" id="cvY">Yes, they are here</button><button class="btn" id="cvN">No, I don't see them</button></div>` : ''}
-      ${otpDue && v.soundbox_code ? `<div class="sb">🔊 Your Soundbox announced the visit code<br><b>${esc(v.soundbox_code)}</b><div class="note" style="color:#bbb">Read it to the visitor only if you booked this visit. Simulated Soundbox.</div></div>` : ''}
+      ${otpDue && v.soundbox_code ? `<div class="sb">Your Soundbox announced the visit code<br><b>${esc(v.soundbox_code)}</b><div class="note" style="color:#bbb">Read it to the visitor only if you booked this visit. Simulated Soundbox.</div></div>` : ''}
       ${msg ? `<div class="msg"><div class="dv">${esc(msg.text)}</div><div class="note">Request ${esc(msg.request_id)}</div></div>` : '<div class="msg">No requests right now.</div>'}
       ${visitAsk ? vinfo.slots.map(x => `<button class="btn primary" data-slot="${esc(x)}">${esc(x)}</button>`).join('') : ''}
       ${waiting && w.requested.length ? `<div style="margin-top:12px"><b>Share from your DigiLocker (simulated)</b><div class="note">Tapping Share lets Paytm fetch only that document straight from its issuer, so you don't need to upload a photo. You'll get a receipt below.</div>
@@ -91,7 +91,7 @@ function render() {
   else if (screen === 'saathi') {
     let prev = null;
     const lines = (s.log.length ? s.log : [{ who: 'saathi', channel: 'chat', text: 'Namaste! Main aapke KYC mein madad karta hoon. Kya poochna hai?' }]).map(l => {
-      const div = l.channel === 'call' && prev !== 'call' ? `<div class="divider">📞 Call with Phulwanti · ${new Date(l.ts * 1000).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</div>`
+      const div = l.channel === 'call' && prev !== 'call' ? `<div class="divider">Call with Phulwanti · ${new Date(l.ts * 1000).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</div>`
         : l.channel !== 'call' && prev === 'call' ? '<div class="divider">Call ended</div>' : '';
       prev = l.channel; return div + `<div class="line ${l.who === 'merchant' ? 'me' : ''} ${l.channel === 'call' ? 'oncall' : ''}"><span>${esc(l.text)}</span></div>`;
     }).join('');
