@@ -10,6 +10,16 @@
 <link rel="stylesheet" href="/static/traces.css?v=1">
 <link rel="stylesheet" href="/static/refresh.css?v=1795944582">
 <link rel="stylesheet" href="/static/theme.css?v=1">
+<style>
+.col{min-width:0;display:flex;flex-direction:column}
+.appbar{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px max(20px,2.4vw);background:rgba(246,248,251,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e3e8f0}
+.ab{display:flex;gap:10px;align-items:center;text-decoration:none;color:#0f1830;background:#fff;border:1px solid #e3e8f0;border-radius:14px;padding:8px 14px;transition:transform .15s,box-shadow .15s}
+.ab:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,26,69,.1)}
+.ab .i{font-size:20px}.ab b{display:block;font-size:14px}.ab small{display:block;font-size:11.5px;color:#5a6478}
+.ab.on{background:#00296b;color:#fff;border-color:#00296b}.ab.on small{color:#b9c8e8}
+.ab.home{font-weight:800;font-size:16px;color:#00296b;border:0;background:none;padding-left:0}.ab.home img{width:26px;height:26px}
+@media (max-width:760px){.ab small{display:none}.ab{padding:6px 10px}}
+</style>
 </head>
 <body>
 <aside class="side">
@@ -17,13 +27,25 @@
   <nav aria-label="Main"></nav>
   <div class="who-box" id="whobox"></div>
 </aside>
+<div class="col">
+<div class="appbar" role="navigation" aria-label="Blossom apps">
+  <a class="ab home" href="/" title="Back to the landing page"><img src="/static/blossom/icon.png" alt="">Blossom</a>
+  <a class="ab on" href="#dashboard"><span class="i">🧭</span><span><b>Ops console</b><small>you are here</small></span></a>
+  <a class="ab" href="#traces"><span class="i">📈</span><span><b>Agent monitor</b><small>traces, handoffs, cost</small></span></a>
+  <a class="ab" href="/m" target="_blank" rel="noopener"><span class="i">🏪</span><span><b>Merchant app ↗</b><small>shop owner's phone</small></span></a>
+  <a class="ab" href="/f" target="_blank" rel="noopener"><span class="i">🛵</span><span><b>Field app ↗</b><small>Ravi's visits</small></span></a>
+</div>
 <main id="view"></main>
+</div>
 <div id="tip" role="tooltip"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="/static/avatar.js?v=blossom-flower"></script>
 <script src="/static/app.js?v=1795944582"></script>
 <script src="/static/trace.js?v=1795944582"></script>
 <script src="/static/agentpanel.js?v=1"></script>
+<script>
+(()=>{const [con,mon]=document.querySelectorAll('.ab:not(.home)');const set=()=>{const t=location.hash.startsWith('#traces');con.classList.toggle('on',!t);mon.classList.toggle('on',t);con.querySelector('small').textContent=t?'cases, queues, approvals':'you are here';mon.querySelector('small').textContent=t?'you are here':'traces, handoffs, cost'};addEventListener('hashchange',set);set();})();
+</script>
 <script src="/static/traces.js?v=1"></script>
 <script src="/static/dashboard.js?v=1795944582"></script>
 <script src="/static/saathi.js?v=1795944582"></script>
