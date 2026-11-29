@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat Saathi | Decision Guide</title>
+<style>
+:root{color-scheme:light;--paper:#f7f6ef;--card:#fffef9;--ink:#142c23;--muted:#485e53;--line:#d6ded1;--green:#164a37;--pale:#e5efdc;--sand:#f1e6ca;--focus:#934522;font-family:"Geist",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.55}a{color:var(--green);text-underline-offset:3px}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.top{background:var(--card);border-bottom:1px solid var(--line)}.top-inner,.wrap{max-width:1240px;margin:auto;padding:0 32px}.top-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:62px}.brand{font-weight:800;letter-spacing:-.025em}.top span:last-child{color:var(--muted);font-size:.88rem}.wrap{display:grid;grid-template-columns:174px minmax(0,1fr);gap:38px}.rail{position:sticky;top:22px;align-self:start;padding:36px 0;display:grid;gap:8px}.rail a{color:var(--muted);padding:7px 9px;text-decoration:none;border-left:2px solid transparent}.rail a:hover{border-color:var(--green);background:var(--pale);color:var(--ink)}
+main{min-width:0;padding:36px 0 64px}section{margin-bottom:54px;scroll-margin-top:18px}h1,h2,h3,p{margin:0}h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:500;line-height:1.06;letter-spacing:-.038em}h1{font-size:clamp(2.45rem,5.1vw,4.65rem);max-width:780px}h2{font-size:clamp(2rem,3.8vw,3rem);margin-bottom:12px}h3{font-size:1.12rem;line-height:1.25}.intro{max-width:760px;margin:14px 0 19px;color:var(--muted)}.hero{background:var(--green);color:#f6f8ed;padding:clamp(23px,5vw,49px);border-radius:17px}.hero p{max-width:680px;margin-top:18px;font-size:1.08rem;color:#e2eddf}.hero strong{color:white}
+.metrics,.grid,.calc,.flow{display:grid;gap:13px}.metrics{grid-template-columns:repeat(3,1fr);margin-top:14px}.grid{grid-template-columns:repeat(2,1fr);margin-top:15px}.calc{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(2,1fr);margin-top:15px}.box,.metric,.step{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:17px}.box p,.step p,.metric p{margin-top:7px}.metric strong,.value{display:block;font-weight:800;font-size:clamp(1.45rem,3vw,2rem);line-height:1.13;letter-spacing:-.045em}.metric a,.sources{font-size:.88rem}.metric p,.minor{font-size:.9rem;color:var(--muted)}.tag{display:inline-block;margin-bottom:8px;background:var(--pale);border-radius:5px;padding:2px 8px;font-size:.75rem;font-weight:750;letter-spacing:.03em}.tag.assume{background:var(--sand)}.notice{padding:13px 16px;border-left:4px solid var(--green);background:var(--pale);margin-top:14px}.notice.warm{border-color:#94723e;background:var(--sand)}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.buttons button,.reset{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px}.buttons button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:white}.step small{color:var(--muted);display:block;margin-bottom:4px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:12px}.fields label{display:grid;gap:4px;font-size:.9rem;font-weight:650}.fields input,.search{min-width:0;width:100%;background:#fff;border:1px solid #a9b8ab;border-radius:7px;padding:7px 9px}.result{background:var(--pale)}.result p{margin-bottom:11px}.result p:last-child{margin-bottom:0}.math{font-size:.9rem;margin-top:11px;color:var(--muted)}.table{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;min-width:600px;background:var(--card)}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}th{color:var(--ink);background:var(--pale)}details{background:var(--card);border:1px solid var(--line);border-radius:9px;margin:8px 0;padding:10px 13px}summary{cursor:pointer;font-weight:740}details p{margin-top:8px}details code{overflow-wrap:anywhere}details .sources{margin-top:7px}.search{margin:4px 0}.empty{padding:10px 0}.source-list{padding-left:20px}.source-list li{margin:7px 0}.skip{position:absolute;left:10px;top:-70px;background:white;padding:10px}.skip:focus{top:10px}
+@media(max-width:840px){.wrap{display:block}.rail{position:static;display:flex;flex-wrap:wrap;padding:13px 0 0;gap:0}.rail a{font-size:.87rem;padding:5px 8px}.top-inner,.wrap{padding:0 21px}main{padding-top:19px}}
+@media(max-width:560px){.top-inner{padding:0 16px}.wrap{padding:0 14px}.metrics,.grid,.calc,.flow{grid-template-columns:1fr}.hero{padding:23px 19px}section{margin-bottom:43px}.box,.metric,.step{padding:14px}.top span:last-child{text-align:right}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.rail,.buttons,.reset,.search{display:none}.wrap{display:block}main{padding:0}section,.box,details{break-inside:avoid}.hero{color:var(--ink);background:var(--pale)}.hero p,.hero strong{color:var(--ink)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#goal">Skip to the guide</a>
+<header class="top"><div class="top-inner"><span class="brand">Beat Saathi</span><span>Hackathon decision guide · 29 Nov 2026</span></div></header>
+<div class="wrap">
+<nav class="rail" aria-label="Guide sections"><a href="#goal">The goal</a><a href="#case">Walk a case</a><a href="#savings">Time saved</a><a href="#pilot">Pilot scorecard</a><a href="#decisions">Why we built it this way</a><a href="#sources">Sources</a></nav>
+<main>
+<section id="goal">
+  <div class="hero"><h1>Resolve more merchant cases with fewer repeat visits.</h1><p>When a verification case comes back incomplete, find out exactly what is missing. If the evidence already exists, route it for review. If a visit is required, tell the field rep what to collect before they leave. <strong>Measure the result in correct closures and staff time.</strong></p></div>
+  <div class="metrics">
+    <div class="metric"><span class="tag">Public disclosure</span><strong>1.64 crore</strong><p>Paytm subscription merchants at quarter ending Sep 2026. This establishes scale. The eligible re-KYC population still needs measurement.</p><a href="https://paytm.com/blog/investor-relations/paytm-q2-fy27-results-pat-225-crore-ebitda-rises-90-to-270-crore/">Paytm results, 27 Oct 2026</a></div>
+    <div class="metric"><span class="tag">Simulated prototype</span><strong>4 flows</strong><p>The handoff records four passing end-to-end flows. A separate audit passed 31 local tests and reproduced three recovery gaps with stubbed responses.</p><a href="../HANDOFF.md#live-status">Project handoff</a> · <a href="../research/additional_research/06-workflow-and-retry-audit.md">Retry audit</a></div>
+    <div class="metric"><span class="tag assume">Field baseline needed</span><strong>Time saved</strong><p>Measure actual travel, waiting, capture and review time. The earlier 25 min/shop and ₹300/revisit figures were team estimates.</p><a href="../research/reports/Beat%20Saathi%20ground%20truth%20India.md">Ground-truth report</a></div>
+  </div>
+  <div class="notice"><strong>Core metric</strong> · Eligible merchants correctly approved on first submission and transacting within 7 days of approval, per staffed field-executive day. Count cases from intake, including cases resolved without a trip. Use the same eligibility, time window and staffing source in every group.</div>
+  <div class="grid"><article class="box"><h3>What we’re testing</h3><p>Can a team distinguish a real on-site requirement from a case it can fix using existing evidence, and can it do so without lowering verification quality?</p></article><article class="box"><h3>Where the product earns its place</h3><p>The support team can see the exact blocker, the field rep gets a specific assignment, and the merchant gets a request only when an action belongs to them.</p></article></div>
+</section>
+<section id="case">
+  <h2>Walk through a case</h2>
+  <p class="intro">Choose a simulated scenario to see what changes in the queue, what the agent can do, and where a human takes over.</p>
+  <div id="scenarios" class="buttons" aria-label="Case scenarios"></div>
+  <div id="scenario" aria-live="polite"></div>
+  <noscript><p>Enable JavaScript to switch examples and calculate time saved. The pilot scorecard and evidence sources are available below.</p></noscript>
+</section>
+<section id="savings">
+  <h2>What would time savings look like?</h2>
+  <p class="intro">The starting values are illustrative. Replace them with rates and timings measured in a control group and a Beat Saathi group. These inputs track repeat visits per 100 eligible cases, so cases that never reach the field stay in the denominator.</p>
+  <div class="calc">
+    <form class="box" id="savings-form">
+      <div class="fields">
+        <label>Eligible cases<input name="cases" type="number" min="1" max="10000000" step="1" value="1000" required></label>
+        <label>Control repeat visits per 100<input name="before" type="number" min="0" step="any" value="24" required></label>
+        <label>Beat Saathi repeat visits per 100<input name="after" type="number" min="0" step="any" value="16" required></label>
+        <label>Staff minutes per repeat visit<input name="trip" type="number" min="1" step="any" value="45" required></label>
+        <label>Extra desk minutes per eligible case<input name="desk" type="number" step="any" value="2" required></label>
+        <label>Loaded staff cost per hour (₹)<input name="rate" type="number" min="0" step="any" value="250" required></label>
+        <label>Incremental cash cost per case (₹)<input name="cost" type="number" min="0" step="any" value="3" required></label>
+      </div>
+      <p class="minor">Use negative desk minutes if the workflow saves review time. Include travel, waiting and service time in repeat-visit minutes. Loaded rate is a blended estimate.</p>
+      <button class="reset" type="reset">Reset example</button>
+    </form>
+    <div class="box result" id="savings-result" aria-live="polite"></div>
+  </div>
+  <p class="math">Avoided repeat visits = cases × (control rate − Beat Saathi rate) ÷ 100. Net staff hours = (avoided visits × minutes per visit − cases × extra desk minutes) ÷ 60. Capacity value = net hours × loaded rate − incremental cash cost. Recovered time has economic value if it is redeployed. Track realised cash savings separately.</p>
+</section>
+<section id="pilot">
+  <h2>What to measure in a pilot</h2>
+  <p class="intro">Start with consecutive eligible cases and record where the first blocker occurs. Compare current practice, a digital checklist, and the same checklist with adaptive investigation. Use comparable teams and deadlines. If staff share training, assign teams together and account for that grouping when analysing results.</p>
+  <div class="table" tabindex="0" role="region" aria-label="Pilot measurement table">
+    <table><thead><tr><th>Measure</th><th>How we collect it</th><th>What it tells us</th></tr></thead><tbody>
+      <tr><td><strong>Correct first-pass closures per field day</strong></td><td>Link case intake, first decision, payment activity in the following 7 days, and field roster. Audit a sample and allow all cases the same follow-up time.</td><td>Whether the team closes more cases correctly with the same staffing.</td></tr>
+      <tr><td><strong>Avoidable repeats per 100 cases</strong></td><td>Count visits by case and adjudicate the cause. A repeat is avoidable when it addresses a defect that could reasonably have been cleared before or during the first visit.</td><td>Whether dispatch and the at-counter checklist target the actual waste.</td></tr>
+      <tr><td><strong>Minutes and elapsed time</strong></td><td>Capture travel, waiting, at-counter, desk review and merchant minutes separately. Track case age from intake, including cases still open. Report median and upper-tail durations.</td><td>Whether work was removed or shifted to another person.</td></tr>
+      <tr><td><strong>Quality and inclusion</strong></td><td>Blind reviewers to pilot group for an audit sample. Track incorrect approvals, returns, unresolved cases, and merchant burden by language, connectivity and size.</td><td>Whether speed creates new errors or leaves some merchants waiting longer.</td></tr>
+      <tr><td><strong>Cost and reliability</strong></td><td>Log model and speech usage, infrastructure cost, stage duration, retries, duplicates, and cases with no actionable owner. Include staff rework in the calculation.</td><td>Whether incremental cost is justified and the queue recovers from failures.</td></tr>
+    </tbody></table>
+  </div>
+  <div class="box"><h3>The minimum data to collect</h3><p>One case ID links intake time, blocker, evidence source, active owner, request time, receipt time, visit start and end, reviewer decision, staff minutes and any return or retry reason. Record staffing separately by team and day. For every chart, display eligible case count, date range, and missing observations.</p></div>
+  <p class="notice"><strong>Decision before the trial</strong> · Agree on the smallest worthwhile gain and the acceptable audit-error margin. Keep the checklist if it delivers the same result. Expand adaptive investigation when it shows an additional gain within the quality and cost limits. Report an inconclusive result when the data cannot distinguish benefit from harm.</p>
+  <p class="sources"><a href="../research/additional_research/04-second-workflow-and-validation.md">Field evaluation plan</a> · <a href="../research/additional_research/05-paytm-and-global-comparables.md">Business and hackathon benchmarks</a></p>
+</section>
+<section id="decisions">
+  <h2>Why we built it this way</h2>
+  <p class="intro">Open any decision for the reason, its trade-off, and the evidence that would make us change it.</p>
+  <div class="buttons" id="filters" aria-label="Decision categories"></div>
+  <label for="decision-search">Search decisions or tools</label>
+  <input class="search" id="decision-search" type="search" placeholder="Try database, CKYCR, retry or ElevenLabs">
+  <p class="minor" id="match-count" aria-live="polite"></p>
+  <div id="decisions-list"></div>
+</section>
+<section id="sources">
+  <h2>Evidence to keep at hand</h2>
+  <ul class="source-list">
+    <li>Public scale and desk research on Indian merchant operations. <a href="https://paytm.com/blog/investor-relations/paytm-q2-fy27-results-pat-225-crore-ebitda-rises-90-to-270-crore/">Paytm results</a> · <a href="../research/reports/Beat%20Saathi%20ground%20truth%20India.md">Ground-truth report</a></li>
+    <li>Examples of specific verification requirements, provider-pending states and the reviewer’s case packet. <a href="https://docs.stripe.com/connect/handling-api-verification?accounts-namespace=v1">Stripe Connect</a> · <a href="https://help.withpersona.com/articles/2lJOUC33rWv9sVAwNLsHmv/">Persona KYB</a></li>
+    <li>Prototype implementation and observed workflow gaps. <a href="../HANDOFF.md">Handoff</a> · <a href="../research/additional_research/06-workflow-and-retry-audit.md">Retry audit</a></li>
+    <li>Production storage and durable workflow proposal. <a href="../research/19-aws-architecture.md">AWS architecture</a></li>
+  </ul>
+</section>
+</main>
+</div>
+<script>
+const scenarios = [
+  ["Evidence already exists", "Goal: remove an avoidable dispatch.", [
+    ["Commander", "A returned name-mismatch case is selected. The review reason and deadline become the starting context."],
+    ["Investigator and Planner", "The simulated GST record distinguishes the shop’s trade name from its proprietor’s legal name. If it resolves the recorded blocker and policy permits desk review, prepare the evidence packet."],
+    ["Reviewer", "Inspect the two source fields and any outstanding requirements. The reviewer decides whether the whole case can close."],
+    ["Measure", "Record the desk minutes and whether a previously planned trip was actually cancelled. Count it as incremental savings only against a comparable baseline."]
+  ]],
+  ["A visit is required", "Goal: collect required evidence while the rep is at the shop.", [
+    ["Planner and merchant", "A required on-site item remains. Offer an eligible slot. Wait for the owner to confirm before scheduling the simulated visit."],
+    ["Field rep", "Check visit proof and capture the exact items. In this example a photo is unreadable. Ask for a retake while the owner is present."],
+    ["Reviewer", "The visit ends when the field checklist is complete. The reviewer still controls the final decision."],
+    ["Measure", "Record travel, waiting, capture and review time. If the case returns, record which item failed and whether another trip was needed."]
+  ]],
+  ["Already uploaded", "Goal: stop an unnecessary merchant follow-up.", [
+    ["Merchant", "In chat or a voice turn, the merchant says they uploaded yesterday. Saathi reads submission status for this case."],
+    ["Liaison", "If the case record confirms receipt and review is pending, tell the merchant the review team has the next step."],
+    ["Timer", "When the reminder becomes due, recheck ownership and the active request. Suppress reminders for completed, expired or superseded requests. Expiry checking is a proposed fix."],
+    ["Measure", "Count contacts after receipt, correct answers about status, and merchant minutes. Compare text-only access with optional voice."]
+  ]],
+  ["Dossier times out", "Observed outcome and proposed recovery.", [
+    ["What already worked", "The investigation produced evidence and the policy check allowed the route to review."],
+    ["Observed failure", "A simulated timeout left the case at EVIDENCE_READY with a failed run and no follow-up task."],
+    ["Proposed recovery", "Keep the verified evidence. Retry only dossier generation within a time and attempt budget. Assign an analyst if it still fails."],
+    ["Measure", "Count orphaned cases, repeated tool calls and duplicate tasks. A successful retry produces one review packet and one next owner."]
+  ]],
+  ["Soundbox replacement", "Proposed transfer to a second workflow.", [
+    ["Intake", "The merchant says the box announces another shop’s payments. The investigator proposes checking the device assignment before sending a rep."],
+    ["Field rep", "If a swap is required, scan the assigned replacement. A mismatched serial prompts the rep to scan the correct unit."],
+    ["Service operator", "Record the old and new serials and the merchant’s confirmation of a test announcement. Reconcile the old device separately."],
+    ["Measure", "Track first-visit fixes, repeat visits, mismatched assignments, and inventory exceptions. All device and inventory events in this example are simulated."]
+  ]]
+];
+
+const references = {
+  handoff: ["Project handoff", "../HANDOFF.md"],
+  agents: ["Agent implementation", "server/agents.py"],
+  commander: ["Commander code", "server/commander.py"],
+  workflow: ["Workflow code", "server/workflow.py"],
+  policy: ["Policy table", "server/policy.py"],
+  scorer: ["Evidence scoring", "server/scorer.py"],
+  field: ["Field workflow", "server/field.py"],
+  saathi: ["Saathi implementation", "server/saathi.py"],
+  config: ["Runtime settings", "server/config.py"],
+  ops: ["Ownership and telemetry", "server/ops.py"],
+  ui: ["Prototype UI", "web/app.js"],
+  api: ["HTTP endpoints", "server/main.py"],
+  auth: ["Demo roles", "server/auth.py"],
+  data: ["SQLite schema", "server/db.py"],
+  aws: ["Production architecture", "../research/19-aws-architecture.md"],
+  retry: ["Retry audit", "../research/additional_research/06-workflow-and-retry-audit.md"],
+  priority: ["Priority and planning research", "../research/additional_research/02-priority-and-planning.md"],
+  trial: ["Voice evaluation proposal", "../research/additional_research/03-merchant-liaison.md"],
+  ground: ["Merchant desk research", "../research/reports/Beat%20Saathi%20ground%20truth%20India.md"],
+  checklist: ["Field trial design", "../research/additional_research/04-second-workflow-and-validation.md"],
+  comparisons: ["Comparables", "../research/additional_research/05-paytm-and-global-comparables.md"],
+  eleven: ["ElevenLabs documentation", "https://elevenlabs.io/docs/overview/intro/"],
+  patterns: ["Anthropic agent patterns", "https://www.anthropic.com/research/building-effective-agents"],
+  sqlite: ["SQLite deployment guidance", "https://www.sqlite.org/whentouse.html"],
+  dynamo: ["DynamoDB transactions", "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html"],
+  step: ["AWS retry and catch semantics", "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"]
+};
+
+const decisions = [
+  ["Business", "Use re-KYC as the first workflow", "Pilot hypothesis", "Returned cases give the pilot a concrete blocker, actor, and decision to observe. The workflow can later be tested on device servicing.", "Observe real cases and classify the first blocker. Change the emphasis if most delay happens in a reviewer queue or sits outside field control.", ["ground", "checklist"]],
+  ["Business", "Prioritise a case and assign its next action separately", "Prototype + pilot change", "The Commander currently ranks intake cases by deadline, value band and likelihood of a cheap resolution. Code deduplicates IDs and caps batches. Human ownership is inferred by status.", "There are no fitted weights. Replay deadline-first and deadline slack at equal capacity. Give desk and field tasks separate queues and track overdue cases plus long waits by merchant band.", ["commander", "ops", "priority"]],
+  ["Business", "Human approval and an explicit handoff", "Prototype", "A diagnosis can answer a blocker. An authorised reviewer owns the KYC disposition. The case status tells the merchant, field rep, and reviewer who acts next.", "Check that every blocked or delayed action still has an actionable owner. Compare turnaround and audit defects with the baseline.", ["workflow", "ops", "retry"]],
+  ["Agents", "Commander · prioritises investigation", "Prototype", "Inputs are intake case summaries, dates, return history, and merchant value bands. The model proposes a ranked list with reasons. Code sanitises the list.", "Benchmark deterministic ordering first. Keep model ranking only if it improves results at the same staffing without pushing low-value cases to the back indefinitely.", ["commander", "priority"]],
+  ["Agents", "Investigator · diagnoses the blocker", "Prototype", "The next useful source depends on the previous result. Read-only tools let the model explore alternatives. Python scores cited evidence, and a low or contradictory result goes to an analyst.", "Compare with a fixed checklist. Count correct diagnoses, unnecessary calls, avoidable visits and audit defects. The 0.90 threshold is a prototype evidence gate, not a calibrated probability.", ["agents", "scorer", "workflow", "patterns"]],
+  ["Agents", "Resolution Planner · proposes a permitted route", "Prototype + pilot change", "It receives the diagnosis and versioned list of allowed procedures, then proposes a plan. Python filters the route against that list.", "The prototype checks list membership. For a pilot, check action prerequisites, actor, current state and authorisation. Test forbidden, empty and stale routes. Use a rule table alone when one valid route is obvious.", ["agents", "policy", "priority"]],
+  ["Agents", "Liaison and Saathi · coordinate with the merchant", "Prototype", "The Liaison chooses a template, language and proposed hour. In-app Saathi interprets a reply with case-scoped tools. Contact rules belong to code.", "Measure understood requests and contacts after upload. Compare ordinary status text and chat with optional voice. Keep raw documents and identifiers outside the conversational context.", ["agents", "saathi", "policy", "trial"]],
+  ["Agents", "Mission agent · prepares the field brief", "Prototype", "After the merchant confirms a slot, the Mission agent sees blockers, language and limited prior contact. Python restricts checklist items and verifies completion before review.", "Compare a generated brief with an ordinary case checklist. Measure repeat visits and the number of missing or unnecessary capture items. A full slot or absent owner should produce an explicit rebooking task.", ["field", "retry"]],
+  ["Agents", "Dossier · explains the evidence to the reviewer", "Prototype", "It uses the diagnosis to draft a short rationale. The case events and source references let reviewers inspect how the case reached them.", "A structured evidence summary may be enough. Measure review time and whether reviewers can trace decisions to sources. Persist the evidence so a failed summary can be retried on its own.", ["agents", "workflow", "retry"]],
+  ["Tools", "case_timeline · reconstruct the case", "Simulated source", "Restores blocking items, reviewer reasons, prior returns and merchant context. It tells the investigator which issue to verify.", "Log blocker codes as well as free-text notes. Check whether vague or outdated return reasons lead to unnecessary queries.", ["agents"]],
+  ["Tools", "ckycr_lookup · reuse an existing KYC record", "Simulated source", "Central KYC Registry information may answer an outstanding question before asking the merchant for evidence. In the prototype the tool reads a local fixture. Checking it first is a prompt instruction.", "In a live integration, confirm availability, permitted access and record freshness. Distinguish no matching record from provider unavailable. Enforce any mandatory ordering in code.", ["agents", "ground"]],
+  ["Tools", "pan_verify · check PAN details and status", "Simulated source", "Returns the simulated name, date of birth and operative status for a token. This helps separate a name variant from an inoperative record.", "Measure missing records, stale responses and retries. A provider timeout is an unresolved check.", ["agents", "policy"]],
+  ["Tools", "gstn_search · distinguish legal and trade names", "Simulated source", "Returns both name fields and registration information from the local fixture. The distinction can explain why a storefront name differs from the proprietor record.", "Check both field semantics and source freshness. Privately confirm access for a live integration. Treat contradictory ownership information as a human decision.", ["agents", "ground"]],
+  ["Tools", "bank_account_name · inspect the settlement name", "Simulated source", "Returns a simulated account holder name and penny-drop status. Useful when settlement information is relevant to a mismatch.", "A bank name is one source of evidence. A mismatch may have multiple explanations. Measure whether this lookup changes the allowed next action.", ["agents", "scorer"]],
+  ["Tools", "explain_name_match · describe name differences", "Prototype", "Python exposes cues such as initials, honorifics, order, and variations across scripts. The output helps explain which fields may deserve source verification.", "Test common names, initials, spelling variation and different people. Monitor false matches by language. A string score does not establish identity.", ["agents", "scorer"]],
+  ["Tools", "txn_rhythm · suggest a contact window", "Simulated source", "Aggregated payment patterns can suggest a quiet period or show activity that merits investigation.", "Confirm availability with the merchant. Payment patterns alone cannot establish opening hours or ownership. Measure reply rates and opted-out contacts.", ["agents", "field"]],
+  ["Tools", "merchant_contact_history · avoid repeated requests", "Simulated source", "Shows recent messages and replies so the investigation can see what the merchant was already asked to do.", "Use only relevant history and check the current case before asking again. Measure duplicate prompts and status disagreements.", ["agents", "saathi"]],
+  ["Tools", "similar_resolved_cases · suggest a line of inquiry", "Simulated source", "Returns outcome counts for similar fixture signatures. Precedents can suggest where to look next.", "Evaluate with and without precedent. Validate on unseen cases and require evidence for the individual merchant. Similarity is a clue.", ["agents", "scorer"]],
+  ["Tools", "quarantined_read · inspect document fields", "Simulated source", "Reads seeded text and flags recognised instruction-like content. This demonstrates an evidence boundary with no live image OCR.", "For real files, use isolated extraction, a strict output schema, source references and human review as needed. Test output quality and ensure document text cannot trigger actions.", ["agents", "policy"]],
+  ["Tools", "submission_status · verify what arrived", "Prototype", "Saathi reads the case state, evidence receipt and next owner before answering. The current document receipt path is simulated DigiLocker.", "Test an upload in flight, pending review and a conflicting reply. Voice should report the state it retrieves and ask a clarifying question when needed.", ["saathi"]],
+  ["Tools", "set_followup · move a reminder", "Prototype", "When a merchant asks for a later time, the tool changes the pending reminder within configured contact hours.", "Measure rescheduling accuracy in local time. Check that an active request exists and record whether the update took effect before promising a time.", ["saathi", "retry"]],
+  ["Tools", "request_person · create a callback task", "Prototype", "Gives a merchant a route to an operator when the available tools cannot help or they ask for a person.", "Track time to callback and deduplicate open requests for the same issue. A queued callback is a handoff.", ["saathi", "ops"]],
+  ["Technology", "Python, FastAPI, Uvicorn and Pydantic", "Prototype", "Python keeps policy and application logic in one stack. FastAPI exposes browser and field actions over HTTP. Uvicorn serves the backend and Pydantic checks structured model output.", "Schema validation checks shape. Evidence and policy checks establish whether the result can be used. Test invalid routes and error responses.", ["config", "api", "agents", "policy"]],
+  ["Technology", "HTML, CSS, JavaScript and HTTP polling", "Prototype", "The frontend can run without a JavaScript build. It polls case events and queues so the judge can see state changes from the shared backend.", "Measure request volume and time to display updates. Switch to push delivery only if load or latency justifies the added infrastructure.", ["ui", "api"]],
+  ["Technology", "Strands, Boto3, Bedrock and Kimi K3", "Prototype", "Strands calls Python tools and requests structured agent output. Boto3 configures Bedrock access. Kimi K3 is the configured model for both roles on an India-prefixed route according to runtime settings and handoff.", "Haiku required account access and other candidate models were unavailable in the handoff. One available model reduced setup work. Validate tool accuracy, route availability, cost, throttling and latency before changing models.", ["agents", "config", "handoff"]],
+  ["Technology", "SQLite for one local case store", "Prototype", "Cases, runs, events, inbox, reminders and decisions can share a simple local relational file. It works for a synthetic single-process demo with no separate database service.", "The active dispatch queue is in memory. Multiple workers and restart recovery need durable claims and transactions. Keep one case source of truth and give agents scoped tools.", ["data", "commander", "sqlite"]],
+  ["Technology", "DynamoDB, S3, KMS and Step Functions", "Production proposal", "DynamoDB would hold case state and events. S3 would hold larger evidence objects, KMS would protect data, and Step Functions would persist stages and waits. Isolate Beat Saathi’s case store from payment systems through authorised APIs.", "DynamoDB suits access by case and queue when keys and indexes are designed accordingly. Postgres is viable if the team needs richer joins, reporting and transactional work claims. Set retention before considering Object Lock. Load-test claims and retry behavior.", ["aws", "dynamo", "step"]],
+  ["Technology", "ElevenLabs speech and HTTPX", "Key-gated prototype", "ElevenLabs transcribes and reads out individual app voice turns. HTTPX calls its endpoints. Bedrock still handles the response logic. Merchants can use text if speech is unavailable.", "Test Marathi and Hindi in shop noise, permission denial and time per turn. Check trial credits, data handling, and latency. Phone dialling would be a separate integration.", ["saathi", "config", "eleven", "trial"]],
+  ["Technology", "Demo roles and scoped production access", "Prototype + production proposal", "Role checks let the demo distinguish an operator, merchant, rep, and reviewer. Production agents should receive narrow API access instead of database credentials.", "Replace demo sign-in with the organisation’s identity provider and test role isolation. Audit who saw a source, triggered a notification, and recorded a decision.", ["auth", "api", "aws"]],
+  ["Workarounds", "Synthetic registries, DigiLocker and Soundbox", "Simulated prototype", "Fixtures let the audience inspect tool calls and case decisions without private merchant data. The simulated handshake and issuer upload exercise handoffs.", "A passing fixture demonstrates routing. Validate source access, device integration, capture quality and actual staff behavior separately during a permitted pilot.", ["agents", "field", "workflow", "ground"]],
+  ["Workarounds", "72-hour checkpoint and demo clock", "Prototype + pilot assumption", "The initial follow-up defaults to 72 hours. The demo clock lets the presenter advance time immediately. Continued reminders have an attempt cap.", "Tune timing from contact outcomes. Check the active request, expiry and opt-out immediately before dispatch. Move timers to a durable worker for production.", ["config", "saathi", "retry"]],
+  ["Workarounds", "Model pacing, transport retries and step recovery", "Prototype + production proposal", "Adaptive client retries and pacing handle some provider throttling. The tool budget limits source calls. The case workflow still needs to resume the failed stage and assign a human when that budget runs out.", "Inject timeouts and duplicate events. Preserve evidence, use a stable action ID and retry the smallest safe step. Verify one request or task survives the retry.", ["agents", "retry", "step"]],
+  ["Workarounds", "Templates, caps and kill switch", "Prototype", "Approved wording limits free-form outbound content. Contact rules and the kill switch give operations a way to suppress outreach.", "When a send is blocked, retain an operations owner or defer the action. The audit reproduced the opposite state transition. Track suppressed sends and merchant contacts after receipt.", ["policy", "workflow", "retry"]],
+  ["Workarounds", "Evidence score and human fallback", "Prototype", "A low evidence score, a missing tool citation or conflicting sources can route a case to an analyst. Agents can make useful progress when a tool is unavailable, provided the remaining evidence is sufficient.", "Evaluate independent fixtures and real outcomes before tuning the evidence threshold. Reopen only if evidence, the blocker, or authorised policy changes.", ["workflow", "scorer", "retry"]]
+];
+
+function addButtons(container, labels, choose) {
+  labels.forEach((label, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.setAttribute("aria-pressed", String(index === 0));
+    button.addEventListener("click", () => {
+      for (const sibling of container.children) sibling.setAttribute("aria-pressed", String(sibling === button));
+      choose(index);
+    });
+    container.append(button);
+  });
+}
+
+const scenario = document.getElementById("scenario");
+function showScenario(index) {
+  const [, outcome, steps] = scenarios[index];
+  scenario.innerHTML = '<p class="notice">' + outcome + '</p><div class="flow">' +
+    steps.map(([title, description], number) => '<article class="step"><small>Step ' + (number + 1) + '</small><h3>' + title +
+      '</h3><p>' + description + '</p></article>').join("") + '</div>';
+}
+addButtons(document.getElementById("scenarios"), scenarios.map(([label]) => label), showScenario);
+showScenario(0);
+
+const form = document.getElementById("savings-form");
+const results = document.getElementById("savings-result");
+const number = new Intl.NumberFormat("en-IN", {maximumFractionDigits: 1});
+const rupees = new Intl.NumberFormat("en-IN", {style: "currency", currency: "INR", maximumFractionDigits: 0});
+function updateSavings() {
+  const values = Object.fromEntries([...new FormData(form)].map(([name, value]) => [name, Number(value)]));
+  if (!form.checkValidity() || !Object.values(values).every(Number.isFinite)) {
+    results.textContent = "Enter valid values to calculate the example.";
+    return;
+  }
+  const {cases, before, after, trip, desk, rate, cost} = values;
+  const avoided = cases * (before - after) / 100;
+  const hours = (avoided * trip - cases * desk) / 60;
+  const netValue = hours * rate - cases * cost;
+  const staffBreakEven = 100 * desk / trip;
+  const costBreakEven = rate > 0 ? 100 * (desk + 60 * cost / rate) / trip : null;
+  if (![avoided, hours, netValue, staffBreakEven, costBreakEven ?? 0].every(Number.isFinite)) {
+    results.textContent = "Use smaller input values to calculate the example.";
+    return;
+  }
+  results.innerHTML =
+    '<span class="tag assume">Illustrative result</span>' +
+    '<p><span class="value">' + number.format(Math.abs(avoided)) + '</span>' + (avoided < 0 ? 'Extra repeat visits' : 'Repeat visits avoided') + '</p>' +
+    '<p><span class="value">' + number.format(Math.abs(hours)) + ' h</span>' + (hours < 0 ? 'Additional staff time' : 'Net staff time recovered') + '</p>' +
+    '<p><span class="value">' + rupees.format(netValue) + '</span>Estimated net capacity value</p>' +
+    '<p class="minor">Recovering staff time requires avoiding at least ' + number.format(Math.max(0, staffBreakEven)) +
+    ' repeats per 100 cases at these inputs.' +
+    (costBreakEven === null ? ' A positive hourly rate is needed to value that time.' :
+      ' Covering the cash costs requires ' + number.format(Math.max(0, costBreakEven)) + ' avoided repeats per 100 cases.') + '</p>';
+}
+form.addEventListener("submit", event => event.preventDefault());
+form.addEventListener("input", updateSavings);
+form.addEventListener("reset", () => requestAnimationFrame(updateSavings));
+updateSavings();
+
+const groups = ["All", "Business", "Agents", "Tools", "Technology", "Workarounds"];
+const search = document.getElementById("decision-search");
+const decisionList = document.getElementById("decisions-list");
+const matchCount = document.getElementById("match-count");
+let group = "All";
+function showDecisions() {
+  const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const rows = decisions.filter(([category, title, status, reason, test]) =>
+    (group === "All" || group === category) &&
+    terms.every(term => [category, title, status, reason, test].join(" ").toLowerCase().includes(term)));
+  matchCount.textContent = rows.length + (rows.length === 1 ? " decision" : " decisions");
+  decisionList.innerHTML = rows.map(([, title, status, reason, test, sources]) =>
+    '<details><summary>' + title + '</summary><p><span class="tag">' + status + '</span></p><p>' + reason +
+    '</p><p><strong>What to check.</strong> ' + test + '</p><p class="sources">' +
+    sources.map(key => {
+      const [label, href] = references[key];
+      return '<a href="' + href + '">' + label + '</a>';
+    }).join(" · ") + '</p></details>').join("") ||
+    '<p class="empty">No matching decisions. Try a different term or select All.</p>';
+}
+addButtons(document.getElementById("filters"), groups, index => {
+  group = groups[index];
+  showDecisions();
+});
+search.addEventListener("input", showDecisions);
+showDecisions();
+</script>
+</body>
+</html>
